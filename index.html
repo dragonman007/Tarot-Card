@@ -1,0 +1,1124 @@
+{\rtf1\ansi\ansicpg950\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-HK">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />\
+  <title>\uc0\u10024  \u26143 \u39000  Q \u29256 \u22612 \u32645 \u21344 \u21340  2027 \u10024 </title>\
+  <style>\
+    :root \{\
+      --bg-grad: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 50%, #e0f2fe 100%);\
+      --primary: #ff6b9d;\
+      --primary-dark: #e64980;\
+      --secondary: #845ef7;\
+      --gold: #f59f00;\
+      --text: #3b2d4a;\
+      --card-w: 112px;\
+      --card-h: 176px;\
+    \}\
+\
+    * \{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; \}\
+    body \{\
+      margin: 0;\
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;\
+      background: var(--bg-grad);\
+      color: var(--text);\
+      min-height: 100vh;\
+      overflow-x: hidden;\
+    \}\
+\
+    /* \uc0\u20849 \u29992 \u23481 \u22120  */\
+    .app \{\
+      max-width: 960px;\
+      margin: 0 auto;\
+      padding: 16px 16px 48px;\
+      min-height: 100vh;\
+      display: flex;\
+      flex-direction: column;\
+    \}\
+\
+    .screen \{ display: none; animation: fadeIn 0.4s ease; \}\
+    .screen.active \{ display: flex; flex-direction: column; align-items: center; \}\
+\
+    @keyframes fadeIn \{\
+      from \{ opacity: 0; transform: translateY(10px); \}\
+      to \{ opacity: 1; transform: translateY(0); \}\
+    \}\
+\
+    /* \uc0\u38914 \u37096 \u21015 \u33287  API \u35373 \u23450  */\
+    .top-bar \{\
+      width: 100%;\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+      margin-bottom: 12px;\
+    \}\
+    .brand \{\
+      font-weight: 800;\
+      font-size: 1.1rem;\
+      color: var(--secondary);\
+      display: flex;\
+      align-items: center;\
+      gap: 6px;\
+    \}\
+    .icon-btn \{\
+      background: rgba(255,255,255,0.85);\
+      border: 2px solid #e9d8fd;\
+      color: var(--secondary);\
+      border-radius: 999px;\
+      padding: 6px 12px;\
+      font-size: 0.85rem;\
+      font-weight: 700;\
+      cursor: pointer;\
+    \}\
+\
+    /* \uc0\u25353 \u37397 \u27171 \u24335  */\
+    .btn \{\
+      border: none;\
+      border-radius: 999px;\
+      padding: 14px 32px;\
+      font-size: 1.05rem;\
+      font-weight: 800;\
+      cursor: pointer;\
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s;\
+      box-shadow: 0 6px 16px rgba(255, 107, 157, 0.3);\
+    \}\
+    .btn:active \{ transform: scale(0.96); \}\
+    .btn-primary \{\
+      background: linear-gradient(135deg, #ff7eb3, #ff6b9d);\
+      color: #fff;\
+    \}\
+    .btn-secondary \{\
+      background: #fff;\
+      color: var(--secondary);\
+      border: 2px solid #d0bfff;\
+      box-shadow: 0 4px 12px rgba(132, 94, 247, 0.15);\
+    \}\
+    .btn:disabled \{\
+      opacity: 0.45;\
+      cursor: not-allowed;\
+      box-shadow: none;\
+    \}\
+\
+    /* ========== \uc0\u31532 \u19968 \u29256 \u65306 \u39318 \u38913  ========== */\
+    .hero-card \{\
+      background: rgba(255, 255, 255, 0.88);\
+      border: 3px solid #ffd6e7;\
+      border-radius: 28px;\
+      padding: 28px 20px;\
+      width: 100%;\
+      max-width: 560px;\
+      text-align: center;\
+      box-shadow: 0 12px 32px rgba(132, 94, 247, 0.12);\
+      margin-top: 12px;\
+    \}\
+    .hero-title \{\
+      font-size: 1.8rem;\
+      margin: 8px 0 6px;\
+      background: linear-gradient(90deg, #ff6b9d, #845ef7);\
+      -webkit-background-clip: text;\
+      -webkit-text-fill-color: transparent;\
+    \}\
+    .hero-sub \{\
+      font-size: 0.95rem;\
+      color: #6b5b7b;\
+      margin-bottom: 22px;\
+    \}\
+    .category-grid \{\
+      display: grid;\
+      grid-template-columns: repeat(2, 1fr);\
+      gap: 14px;\
+      margin-bottom: 26px;\
+    \}\
+    .cat-btn \{\
+      background: #fff;\
+      border: 3px solid #f1e6ff;\
+      border-radius: 20px;\
+      padding: 18px 12px;\
+      cursor: pointer;\
+      transition: all 0.2s ease;\
+      display: flex;\
+      flex-direction: column;\
+      align-items: center;\
+      gap: 6px;\
+      font-size: 1.1rem;\
+      font-weight: 800;\
+      color: var(--text);\
+    \}\
+    .cat-btn .emoji \{ font-size: 2rem; \}\
+    .cat-btn:hover \{ transform: translateY(-2px); border-color: #ffadd2; \}\
+    .cat-btn.selected \{\
+      background: linear-gradient(135deg, #fff0f6, #f3e8ff);\
+      border-color: var(--primary);\
+      box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);\
+      color: var(--primary-dark);\
+    \}\
+\
+    /* ========== \uc0\u31532 \u20108 \u29256 \u65306 \u27927 \u29260 \u33287 \u25277 \u21345  ========== */\
+    .status-pill \{\
+      background: rgba(255,255,255,0.9);\
+      border: 2px solid #ffd6e7;\
+      border-radius: 999px;\
+      padding: 8px 18px;\
+      font-weight: 700;\
+      font-size: 0.95rem;\
+      margin-bottom: 12px;\
+      text-align: center;\
+      color: var(--secondary);\
+    \}\
+\
+    /* 78 \uc0\u24373 \u29260 \u33310 \u21488  */\
+    .deck-viewport \{\
+      width: 100%;\
+      height: 250px;\
+      position: relative;\
+      overflow-x: auto;\
+      overflow-y: hidden;\
+      background: rgba(255,255,255,0.45);\
+      border: 2px dashed #d0bfff;\
+      border-radius: 24px;\
+      margin-bottom: 18px;\
+      -webkit-overflow-scrolling: touch;\
+    \}\
+    .deck-stage \{\
+      position: relative;\
+      height: 100%;\
+      min-width: 100%;\
+      transition: width 0.5s ease;\
+    \}\
+\
+    /* \uc0\u25778 \u20811 \u29260 \u33457 \u32011 \u29260 \u24213  */\
+    .tarot-back \{\
+      width: var(--card-w);\
+      height: var(--card-h);\
+      border-radius: 12px;\
+      background-color: #ffffff;\
+      padding: 5px;\
+      box-shadow: 0 6px 14px rgba(45, 25, 70, 0.22);\
+      user-select: none;\
+    \}\
+    .poker-pattern \{\
+      width: 100%;\
+      height: 100%;\
+      border-radius: 8px;\
+      border: 2px solid #c92a2a;\
+      background-color: #9b1c31;\
+      background-image:\
+        radial-gradient(circle at center, #ffd43b 1.5px, transparent 1.5px),\
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 4px, transparent 4px, transparent 8px),\
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 4px, transparent 4px, transparent 8px);\
+      background-size: 16px 16px, 16px 16px, 16px 16px;\
+      display: flex;\
+      flex-direction: column;\
+      justify-content: space-between;\
+      align-items: center;\
+      padding: 6px;\
+      position: relative;\
+    \}\
+    .poker-corner \{\
+      width: 100%;\
+      display: flex;\
+      justify-content: space-between;\
+      color: #ffe066;\
+      font-size: 11px;\
+      line-height: 1;\
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);\
+    \}\
+    .poker-center \{\
+      width: 44px;\
+      height: 44px;\
+      border-radius: 50%;\
+      background: #fff5f5;\
+      border: 2px solid #ffd43b;\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      font-size: 18px;\
+      color: #9b1c31;\
+      box-shadow: inset 0 0 6px rgba(155,28,49,0.25);\
+    \}\
+\
+    .deck-card \{\
+      position: absolute;\
+      top: 36px;\
+      left: 0;\
+      cursor: pointer;\
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s ease, opacity 0.3s ease;\
+    \}\
+    .deck-card.poker-ready:hover \{\
+      transform: translateY(-16px) scale(1.04) !important;\
+      z-index: 200 !important;\
+    \}\
+    .deck-card.drawn \{\
+      opacity: 0;\
+      pointer-events: none;\
+      transform: translateY(-60px) scale(0.8) !important;\
+    \}\
+\
+    /* \uc0\u24050 \u36984 \u19977 \u24373 \u29260 \u21345 \u27133  */\
+    .slots-section \{\
+      width: 100%;\
+      background: rgba(255,255,255,0.82);\
+      border: 2px solid #ffd6e7;\
+      border-radius: 24px;\
+      padding: 16px;\
+      margin-bottom: 18px;\
+      text-align: center;\
+    \}\
+    .slots-hint \{\
+      font-size: 0.88rem;\
+      color: #7c5c94;\
+      margin: 0 0 12px;\
+      font-weight: 600;\
+    \}\
+    .slots-row \{\
+      display: flex;\
+      justify-content: center;\
+      gap: 16px;\
+      flex-wrap: wrap;\
+    \}\
+    .slot-wrap \{\
+      display: flex;\
+      flex-direction: column;\
+      align-items: center;\
+      gap: 8px;\
+    \}\
+    .slot-box \{\
+      width: var(--card-w);\
+      height: var(--card-h);\
+      border: 2.5px dashed #d0bfff;\
+      border-radius: 14px;\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      color: #b197fc;\
+      font-size: 0.85rem;\
+      font-weight: 700;\
+      background: rgba(243, 232, 255, 0.35);\
+      position: relative;\
+      cursor: pointer;\
+    \}\
+    .slot-card-inner \{\
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);\
+    \}\
+    .slot-card-inner.flipped-upside-down \{\
+      transform: rotate(180deg);\
+    \}\
+    .flip-tag \{\
+      font-size: 0.78rem;\
+      padding: 3px 10px;\
+      border-radius: 999px;\
+      background: #f3e8ff;\
+      color: var(--secondary);\
+      font-weight: 700;\
+      min-height: 22px;\
+    \}\
+    .flip-tag.toggled \{\
+      background: #ffe3ec;\
+      color: var(--primary-dark);\
+    \}\
+\
+    .action-row \{\
+      display: flex;\
+      gap: 14px;\
+      flex-wrap: wrap;\
+      justify-content: center;\
+    \}\
+\
+    /* ========== \uc0\u31532 \u19977 \u29256 \u65306 \u38283 \u29260 \u33287 \u35299 \u29260  ========== */\
+    .reveal-row \{\
+      display: flex;\
+      justify-content: center;\
+      gap: 18px;\
+      flex-wrap: wrap;\
+      width: 100%;\
+      margin: 12px 0 24px;\
+    \}\
+    .reveal-item \{\
+      display: flex;\
+      flex-direction: column;\
+      align-items: center;\
+      gap: 8px;\
+      width: 165px;\
+    \}\
+    .reveal-pos \{\
+      font-size: 0.85rem;\
+      font-weight: 800;\
+      color: var(--secondary);\
+      background: #fff;\
+      padding: 4px 12px;\
+      border-radius: 999px;\
+      border: 1.5px solid #e9d8fd;\
+    \}\
+    .flip-scene \{\
+      width: 156px;\
+      height: 244px;\
+      perspective: 1000px;\
+    \}\
+    .flip-card \{\
+      width: 100%;\
+      height: 100%;\
+      position: relative;\
+      transform-style: preserve-3d;\
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);\
+    \}\
+    .flip-card.is-open \{\
+      transform: rotateY(180deg);\
+    \}\
+    .flip-face \{\
+      position: absolute;\
+      inset: 0;\
+      backface-visibility: hidden;\
+      border-radius: 14px;\
+      overflow: hidden;\
+    \}\
+    .flip-face.back .tarot-back \{\
+      width: 100%;\
+      height: 100%;\
+    \}\
+    .flip-face.front \{\
+      transform: rotateY(180deg);\
+      background: #fff;\
+      border: 3px solid #ffd43b;\
+      box-shadow: 0 10px 24px rgba(132, 94, 247, 0.2);\
+      display: flex;\
+      flex-direction: column;\
+    \}\
+    .card-art-wrap \{\
+      flex: 1;\
+      width: 100%;\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      transition: transform 0.4s ease;\
+    \}\
+    .card-art-wrap.reversed \{\
+      transform: rotate(180deg);\
+    \}\
+    .card-caption \{\
+      font-size: 0.88rem;\
+      font-weight: 800;\
+      text-align: center;\
+      color: var(--text);\
+    \}\
+    .badge-orient \{\
+      font-size: 0.78rem;\
+      padding: 2px 10px;\
+      border-radius: 999px;\
+      font-weight: 800;\
+    \}\
+    .badge-up \{ background: #d3f9d8; color: #2b8a3e; \}\
+    .badge-rev \{ background: #ffe3e3; color: #c92a2a; \}\
+\
+    /* \uc0\u26085 \u24335  RPG \u23565 \u35441 \u26694  */\
+    .dialogue-box \{\
+      width: 100%;\
+      background: rgba(255, 255, 255, 0.94);\
+      border: 3px solid #b197fc;\
+      border-radius: 24px;\
+      padding: 20px 22px;\
+      box-shadow: 0 12px 30px rgba(132, 94, 247, 0.14);\
+      margin-bottom: 28px;\
+      position: relative;\
+    \}\
+    .dialogue-header \{\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      flex-wrap: wrap;\
+      gap: 8px;\
+      border-bottom: 2px dashed #e9d8fd;\
+      padding-bottom: 10px;\
+      margin-bottom: 14px;\
+    \}\
+    .speaker-tag \{\
+      background: linear-gradient(135deg, #845ef7, #ff6b9d);\
+      color: #fff;\
+      padding: 5px 14px;\
+      border-radius: 999px;\
+      font-weight: 800;\
+      font-size: 0.9rem;\
+    \}\
+    .api-mode-tag \{\
+      font-size: 0.78rem;\
+      color: #7c5c94;\
+      background: #f3e8ff;\
+      padding: 4px 10px;\
+      border-radius: 999px;\
+      font-weight: 700;\
+    \}\
+    .dialogue-content \{\
+      line-height: 1.8;\
+      font-size: 0.98rem;\
+      white-space: pre-wrap;\
+      color: #3b2d4a;\
+      min-height: 120px;\
+    \}\
+\
+    /* API \uc0\u35373 \u23450 \u24392 \u31383  */\
+    .modal-backdrop \{\
+      position: fixed;\
+      inset: 0;\
+      background: rgba(45, 25, 70, 0.45);\
+      display: none;\
+      align-items: center;\
+      justify-content: center;\
+      z-index: 999;\
+      padding: 16px;\
+    \}\
+    .modal-backdrop.open \{ display: flex; \}\
+    .modal-card \{\
+      background: #fff;\
+      border-radius: 22px;\
+      padding: 22px;\
+      width: 100%;\
+      max-width: 460px;\
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);\
+    \}\
+    .modal-card h3 \{ margin: 0 0 10px; color: var(--secondary); \}\
+    .field \{ margin-bottom: 14px; \}\
+    .field label \{ display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; \}\
+    .field input \{\
+      width: 100%;\
+      padding: 10px 12px;\
+      border: 2px solid #e9d8fd;\
+      border-radius: 12px;\
+      font-size: 0.9rem;\
+    \}\
+    .modal-note \{ font-size: 0.8rem; color: #6b5b7b; line-height: 1.5; margin-bottom: 14px; \}\
+  </style>\
+</head>\
+<body>\
+  <div class="app">\
+    <div class="top-bar">\
+      <div class="brand">\uc0\u55357 \u56622  \u26143 \u39000  Q \u29256 \u22612 \u32645  2027</div>\
+      <button class="icon-btn" id="openSettingsBtn">\uc0\u9881 \u65039  Gemini API \u35373 \u23450 </button>\
+    </div>\
+\
+    <!-- ==================== \uc0\u31532 \u19968 \u29256 \u65306 \u20027 \u38913  ==================== -->\
+    <section id="screen1" class="screen active">\
+      <div class="hero-card">\
+        <div style="font-size: 3rem;">\uc0\u55356 \u57144 \u10024 \u55357 \u56622 \u10024 \u55356 \u57144 </div>\
+        <h1 class="hero-title">2027 \uc0\u23560 \u23660 \u22612 \u32645 \u21344 \u21340 </h1>\
+        <p class="hero-sub">\uc0\u20170 \u26085 \u26085 \u26399 \u65306 2026 \u24180  12 \u26376  24 \u26085 <br/>\u35531 \u36984 \u25799 \u20320 \u24819 \u38928 \u28204 \u30340  2027 \u24180 \u36939 \u21218 \u31684 \u30087 \u65306 </p>\
+\
+        <div class="category-grid" id="categoryGrid">\
+          <button class="cat-btn" data-cat="\uc0\u20107 \u26989 "><span class="emoji">\u55357 \u56508 </span>\u20107 \u26989 </button>\
+          <button class="cat-btn" data-cat="\uc0\u24863 \u24773 "><span class="emoji">\u55357 \u56470 </span>\u24863 \u24773 </button>\
+          <button class="cat-btn" data-cat="\uc0\u23416 \u26989 "><span class="emoji">\u55357 \u56538 </span>\u23416 \u26989 </button>\
+          <button class="cat-btn" data-cat="\uc0\u36001 \u23500 "><span class="emoji">\u55357 \u56496 </span>\u36001 \u23500 </button>\
+        </div>\
+\
+        <button class="btn btn-primary" id="startBtn" disabled>\uc0\u38283 \u22987 \u21344 \u21340  \u10024 </button>\
+      </div>\
+    </section>\
+\
+    <!-- ==================== \uc0\u31532 \u20108 \u29256 \u65306 78 \u24373 \u27927 \u29260 \u33287 \u25277 \u21345  ==================== -->\
+    <section id="screen2" class="screen">\
+      <div class="status-pill" id="stageStatus">\uc0\u27491 \u22312 \u28858 \u20320 \u27927 \u29260 \u20013 ...</div>\
+\
+      <div class="deck-viewport" id="deckViewport">\
+        <div class="deck-stage" id="deckStage"></div>\
+      </div>\
+\
+      <div class="slots-section">\
+        <p class="slots-hint">\uc0\u55357 \u56390  \u29992 \u25163 \u25351 \u24478 \u19978 \u26041  78 \u24373 \u29260 \u36880 \u19968 \u25277 \u20986  3 \u24373 \u29260 \u24213 \u65307 \u40670 \u25802 \u24050 \u36984 \u29260 \u24213 \u21487 \u38568 \u26178 \u12300 \u19978 \u19979 \u20498 \u36681 \u12301 </p>\
+        <div class="slots-row" id="slotsRow">\
+          <div class="slot-wrap">\
+            <div class="slot-box" data-slot="0">\uc0\u31532  1 \u24373 \u29260 </div>\
+            <div class="flip-tag" id="flipTag0">\uc0\u23578 \u26410 \u25277 \u21462 </div>\
+          </div>\
+          <div class="slot-wrap">\
+            <div class="slot-box" data-slot="1">\uc0\u31532  2 \u24373 \u29260 </div>\
+            <div class="flip-tag" id="flipTag1">\uc0\u23578 \u26410 \u25277 \u21462 </div>\
+          </div>\
+          <div class="slot-wrap">\
+            <div class="slot-box" data-slot="2">\uc0\u31532  3 \u24373 \u29260 </div>\
+            <div class="flip-tag" id="flipTag2">\uc0\u23578 \u26410 \u25277 \u21462 </div>\
+          </div>\
+        </div>\
+      </div>\
+\
+      <div class="action-row">\
+        <button class="btn btn-secondary" id="reshuffleBtn">\uc0\u55357 \u56576  \u37325 \u26032 \u27927 \u29260 </button>\
+        <button class="btn btn-primary" id="revealBtn" disabled>\uc0\u10024  \u20844 \u20296 \u32080 \u26524 </button>\
+      </div>\
+    </section>\
+\
+    <!-- ==================== \uc0\u31532 \u19977 \u29256 \u65306 \u20844 \u20296 \u32080 \u26524 \u33287  AI \u35299 \u29260  ==================== -->\
+    <section id="screen3" class="screen">\
+      <div class="status-pill" id="resultTitle">2027 \uc0\u24180 \u36939 \u21218 \u21344 \u21340 \u32080 \u26524 </div>\
+\
+      <div class="reveal-row" id="revealRow"></div>\
+\
+      <div class="dialogue-box">\
+        <div class="dialogue-header">\
+          <span class="speaker-tag">\uc0\u55356 \u57113  Q \u29256 \u26143 \u39000 \u21344 \u21340 \u24107 </span>\
+          <span class="api-mode-tag" id="apiModeTag">\uc0\u31561 \u24453 \u36899 \u32218 ...</span>\
+        </div>\
+        <div class="dialogue-content" id="dialogueContent">\uc0\u27491 \u22312 \u38283 \u21855 \u22612 \u32645 \u29260 ...</div>\
+      </div>\
+\
+      <button class="btn btn-primary" id="homeBtn">\uc0\u55356 \u57312  \u22238 \u21040 \u20027 \u38913 </button>\
+    </section>\
+  </div>\
+\
+  <!-- Gemini Enterprise / Gemini API \uc0\u35373 \u23450 \u24392 \u31383  -->\
+  <div class="modal-backdrop" id="settingsModal">\
+    <div class="modal-card">\
+      <h3>\uc0\u9881 \u65039  Gemini Enterprise / API \u35373 \u23450 </h3>\
+      <p class="modal-note">\
+        \uc0\u21487 \u22635 \u20837 \u20320 \u30340  <b>\u24460 \u31471  Proxy URL</b>\u65288 \u24314 \u35696 \u29992 \u26044 \u36899 \u25509  Vertex AI / Gemini Enterprise\u65289 \u65292 \u25110 \u30452 \u25509 \u22635 \u20837  <b>Gemini API Key</b> \u20316 \u21363 \u26178 \u28204 \u35430 \u12290 \u33509 \u30041 \u31354 \u65292 \u31995 \u32113 \u23559 \u33258 \u21205 \u20351 \u29992 \u20839 \u24314 \u30340  2027 \u24180 \u26234 \u24935 \u35299 \u29260 \u24341 \u25806 \u12290 \
+      </p>\
+      <div class="field">\
+        <label>Gemini Enterprise / Vertex AI \uc0\u24460 \u31471  Proxy URL\u65288 \u36984 \u22635 \u65289 </label>\
+        <input type="text" id="proxyUrlInput" placeholder="https://your-backend.vercel.app/api/tarot" />\
+      </div>\
+      <div class="field">\
+        <label>Gemini API Key\uc0\u65288 \u36984 \u22635 \u65292 \u30452 \u25509 \u21628 \u21483  Gemini 2.5 Flash\u65289 </label>\
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />\
+      </div>\
+      <div style="display:flex; gap:10px; justify-content:flex-end;">\
+        <button class="btn btn-secondary" style="padding:10px 18px;font-size:0.9rem;" id="closeSettingsBtn">\uc0\u21462 \u28040 </button>\
+        <button class="btn btn-primary" style="padding:10px 18px;font-size:0.9rem;" id="saveSettingsBtn">\uc0\u20786 \u23384 \u35373 \u23450 </button>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <script>\
+    // ==========================================\
+    // 1. \uc0\u24314 \u31435 \u23436 \u25972  78 \u24373 \u22612 \u32645 \u29260 \u36039 \u26009 \u24235 \
+    // ==========================================\
+    const MAJOR_ARCANA = [\
+      ["0 \uc0\u24858 \u32773 ", "The Fool", "\u55356 \u57234 ", "#fff3bf", "#ff8787", "\u20840 \u26032 \u20882 \u38570 \u12289 \u32020 \u30495 \u30452 \u35258 \u12289 \u21191 \u25954 \u36328 \u20986 \u31532 \u19968 \u27493 ", "\u34909 \u21205 \u34892 \u20107 \u12289 \u28310 \u20633 \u19981 \u36275 \u12289 \u24573 \u30053 \u28507 \u22312 \u39080 \u38570 "],\
+      ["I \uc0\u39764 \u34899 \u24107 ", "The Magician", "\u55358 \u56964 ", "#ffd8a8", "#845ef7", "\u36039 \u28304 \u40778 \u20633 \u12289 \u21109 \u24847 \u29190 \u30332 \u12289 \u23559 \u24819 \u27861 \u21270 \u28858 \u29694 \u23526 ", "\u33021 \u37327 \u20998 \u25955 \u12289 \u32570 \u20047 \u33258 \u20449 \u12289 \u35336 \u21123 \u23578 \u26410 \u33853 \u22320 "],\
+      ["II \uc0\u22899 \u31085 \u21496 ", "The High Priestess", "\u55356 \u57113 ", "#d0ebff", "#5c7cfa", "\u30452 \u35258 \u25935 \u37555 \u12289 \u27785 \u33879 \u35264 \u23519 \u12289 \u20839 \u22312 \u26234 \u24935 \u35258 \u37266 ", "\u36942 \u24230 \u22739 \u25233 \u12289 \u36039 \u35338 \u26410 \u26126 \u12289 \u24573 \u30053 \u20839 \u24515 \u32882 \u38899 "],\
+      ["III \uc0\u30343 \u21518 ", "The Empress", "\u55357 \u56401 ", "#ffdeeb", "#f06595", "\u35920 \u30427 \u25910 \u25104 \u12289 \u28331 \u26580 \u28363 \u39178 \u12289 \u39749 \u21147 \u33287 \u21109 \u36896 \u21147 \u25552 \u21319 ", "\u36942 \u24230 \u20184 \u20986 \u12289 \u36914 \u23637 \u25918 \u32233 \u12289 \u38656 \u35201 \u22810 \u29031 \u39015 \u33258 \u24049 "],\
+      ["IV \uc0\u30343 \u24093 ", "The Emperor", "\u55357 \u57057 \u65039 ", "#ffe3e3", "#e03131", "\u31337 \u23450 \u26550 \u27083 \u12289 \u38936 \u23566 \u25484 \u25511 \u12289 \u24314 \u31435 \u38263 \u36960 \u31209 \u24207 ", "\u36942 \u26044 \u22266 \u22519 \u12289 \u22739 \u21147 \u20559 \u22823 \u12289 \u38656 \u35201 \u20445 \u25345 \u24392 \u24615 "],\
+      ["V \uc0\u25945 \u30343 ", "The Hierophant", "\u55357 \u56540 ", "#f3d9fa", "#9c36b5", "\u36020 \u20154 \u25351 \u23566 \u12289 \u27491 \u32113 \u23416 \u32722 \u12289 \u36981 \u24490 \u21487 \u38752 \u21046 \u24230 ", "\u25171 \u30772 \u24120 \u35215 \u12289 \u24819 \u36208 \u33258 \u24049 \u30340 \u36335 \u12289 \u36074 \u30097 \u33290 \u26377 \u26694 \u26550 "],\
+      ["VI \uc0\u25088 \u20154 ", "The Lovers", "\u55357 \u56472 ", "#ffdeeb", "#ff6b9d", "\u30495 \u35488 \u22865 \u21512 \u12289 \u37325 \u35201 \u36984 \u25799 \u12289 \u21644 \u35559 \u21512 \u20316 \u38364 \u20418 ", "\u29494 \u35947 \u19981 \u27770 \u12289 \u20729 \u20540 \u35264 \u30952 \u21512 \u12289 \u38656 \u37328 \u28165 \u30495 \u24515 "],\
+      ["VII \uc0\u25136 \u36554 ", "The Chariot", "\u55356 \u57294 \u65039 ", "#d0ebff", "#1c7ed6", "\u20840 \u21147 \u34909 \u21050 \u12289 \u20811 \u26381 \u38556 \u31001 \u12289 \u30446 \u27161 \u26126 \u30906 \u21462 \u21213 ", "\u26041 \u21521 \u26410 \u23450 \u12289 \u24613 \u26044 \u27714 \u25104 \u12289 \u20808 \u31337 \u20303 \u31680 \u22863 \u20877 \u20986 \u30332 "],\
+      ["VIII \uc0\u21147 \u37327 ", "Strength", "\u55358 \u56705 ", "#fff3bf", "#f59f00", "\u20197 \u26580 \u20811 \u21083 \u12289 \u20839 \u24515 \u22533 \u38860 \u12289 \u23637 \u29694 \u32784 \u24515 \u33287 \u21191 \u27683 ", "\u33258 \u25105 \u25079 \u30097 \u12289 \u24773 \u32210 \u30130 \u24970 \u12289 \u35352 \u24471 \u32102 \u33258 \u24049 \u21912 \u24687 \u31354 \u38291 "],\
+      ["IX \uc0\u38577 \u32773 ", "The Hermit", "\u55356 \u57326 ", "#e9ecef", "#5f3dc4", "\u28145 \u24230 \u24605 \u32771 \u12289 \u27785 \u28593 \u32047 \u31309 \u12289 \u25214 \u21040 \u23560 \u23660 \u20154 \u29983 \u31572 \u26696 ", "\u36942 \u24230 \u23396 \u31435 \u12289 \u36867 \u36991 \u20132 \u27969 \u12289 \u36969 \u26178 \u21521 \u20182 \u20154 \u27714 \u21161 "],\
+      ["X \uc0\u21629 \u36939 \u20043 \u36650 ", "Wheel of Fortune", "\u55356 \u57249 ", "#e5dbff", "#7950f2", "\u24184 \u36939 \u36681 \u25240 \u12289 \u38918 \u21218 \u32780 \u36215 \u12289 \u24847 \u24819 \u19981 \u21040 \u30340 \u22909 \u27231 \u26371 ", "\u26283 \u26178 \u36215 \u20239 \u12289 \u25239 \u25298 \u25913 \u35722 \u12289 \u38918 \u25033 \u36913 \u26399 \u38748 \u24453 \u26178 \u27231 "],\
+      ["XI \uc0\u27491 \u32681 ", "Justice", "\u9878 \u65039 ", "#d3f9d8", "#2b8a3e", "\u20844 \u24179 \u22238 \u22577 \u12289 \u29702 \u24615 \u27770 \u31574 \u12289 \u21162 \u21147 \u32066 \u35211 \u23565 \u31561 \u25104 \u26524 ", "\u27161 \u28310 \u22833 \u34913 \u12289 \u36867 \u36991 \u36012 \u20219 \u12289 \u38656 \u23458 \u35264 \u27298 \u35222 \u32048 \u31680 "],\
+      ["XII \uc0\u20498 \u21514 \u20154 ", "The Hanged Man", "\u55357 \u56899 ", "#c5f6fa", "#0c8599", "\u25563 \u20301 \u24605 \u32771 \u12289 \u20197 \u36864 \u28858 \u36914 \u12289 \u37278 \u37312 \u38364 \u37749 \u31361 \u30772 ", "\u21407 \u22320 \u20572 \u28399 \u12289 \u28961 \u35586 \u29351 \u29298 \u12289 \u35442 \u26524 \u26039 \u25918 \u19979 \u22519 \u24565 "],\
+      ["XIII \uc0\u27515 \u31070 ", "Death", "\u55358 \u56715 ", "#e5dbff", "#6741d9", "\u21578 \u21029 \u33290 \u38542 \u27573 \u12289 \u33775 \u40599 \u34555 \u35722 \u12289 \u36814 \u21521 \u23940 \u26032 \u38283 \u22987 ", "\u23475 \u24597 \u25913 \u35722 \u12289 \u20381 \u25088 \u36942 \u21435 \u12289 \u25302 \u24930 \u20102 \u37325 \u29983 \u33139 \u27493 "],\
+      ["XIV \uc0\u31680 \u21046 ", "Temperance", "\u55358 \u57046 ", "#d3f9d8", "#12b886", "\u23436 \u32654 \u24179 \u34913 \u12289 \u32784 \u24515 \u34701 \u21512 \u12289 \u27493 \u35519 \u28331 \u21644 \u19988 \u31337 \u20581 ", "\u29983 \u27963 \u22833 \u34913 \u12289 \u36942 \u29494 \u19981 \u21450 \u12289 \u37325 \u26032 \u35519 \u25972 \u20778 \u20808 \u38918 \u24207 "],\
+      ["XV \uc0\u24801 \u39764 ", "The Devil", "\u55357 \u56840 ", "#ffc9c9", "#c92a2a", "\u24375 \u28872 \u37326 \u24515 \u12289 \u35480 \u24785 \u32771 \u39511 \u12289 \u30475 \u28165 \u22519 \u24565 \u25152 \u22312 ", "\u25497 \u33067 \u26463 \u32283 \u12289 \u35258 \u37266 \u26039 \u25448 \u38626 \u12289 \u37325 \u22890 \u20027 \u23566 \u27402 "],\
+      ["XVI \uc0\u39640 \u22612 ", "The Tower", "\u9889 ", "#ffe8cc", "#d9480f", "\u38663 \u25788 \u31361 \u30772 \u12289 \u25171 \u30772 \u20551 \u35937 \u12289 \u37325 \u24314 \u26356 \u31337 \u22266 \u22522 \u30990 ", "\u24310 \u36978 \u35722 \u38761 \u12289 \u20839 \u37096 \u38663 \u30442 \u12289 \u25552 \u26089 \u38928 \u38450 \u23567 \u21839 \u38988 "],\
+      ["XVII \uc0\u26143 \u26143 ", "The Star", "\u11088 ", "#d0ebff", "#339af0", "\u24076 \u26395 \u32187 \u25918 \u12289 \u38728 \u24863 \u28263 \u29694 \u12289 \u22818 \u24819 \u36880 \u27493 \u29031 \u36914 \u29694 \u23526 ", "\u20449 \u24515 \u21205 \u25622 \u12289 \u26399 \u24453 \u33853 \u24046 \u12289 \u37325 \u26032 \u40670 \u29123 \u21021 \u24515 "],\
+      ["XVIII \uc0\u26376 \u20142 ", "The Moon", "\u55356 \u57109 ", "#e5dbff", "#7048e8", "\u24819 \u20687 \u21147 \u35920 \u23500 \u12289 \u25506 \u32034 \u28507 \u24847 \u35672 \u12289 \u22312 \u36855 \u38695 \u20013 \u21069 \u34892 ", "\u36855 \u38695 \u25955 \u21435 \u12289 \u30495 \u30456 \u28014 \u29694 \u12289 \u25918 \u19979 \u28961 \u35586 \u28966 \u24942 "],\
+      ["XIX \uc0\u22826 \u38525 ", "The Sun", "\u9728 \u65039 ", "#fff3bf", "#f08c00", "\u20809 \u26126 \u21916 \u24709 \u12289 \u20840 \u38754 \u25104 \u21151 \u12289 \u27963 \u21147 \u33287 \u22909 \u36939 \u28415 \u36617 ", "\u30701 \u26283 \u38512 \u38718 \u12289 \u36942 \u24230 \u27138 \u35264 \u12289 \u20445 \u25345 \u35609 \u36956 \u26356 \u38263 \u20037 "],\
+      ["XX \uc0\u23529 \u21028 ", "Judgement", "\u55356 \u57274 ", "#ffdeeb", "#d6336c", "\u38364 \u37749 \u21484 \u21914 \u12289 \u38542 \u27573 \u32317 \u32080 \u12289 \u36814 \u20358 \u21319 \u32026 \u33287 \u32943 \u23450 ", "\u29494 \u35947 \u33258 \u36012 \u12289 \u37679 \u36942 \u35338 \u34399 \u12289 \u21191 \u25954 \u25509 \u21463 \u26032 \u25361 \u25136 "],\
+      ["XXI \uc0\u19990 \u30028 ", "The World", "\u55356 \u57101 ", "#d3f9d8", "#099268", "\u22291 \u28415 \u36948 \u25104 \u12289 \u26684 \u23616 \u25844 \u23637 \u12289 \u23436 \u32654 \u25910 \u23448 \u20877 \u21855 \u26032 \u31456 ", "\u24046 \u26368 \u24460 \u19968 \u27493 \u12289 \u25910 \u23614 \u26410 \u23436 \u12289 \u35036 \u36275 \u32048 \u31680 \u21363 \u25104 \u21151 "]\
+    ];\
+\
+    const SUITS = [\
+      \{ key: "wands", zh: "\uc0\u27402 \u26454 ", en: "Wands", icon: "\u55357 \u56613 ", bg: "#fff4e6", accent: "#f76707", domain: "\u34892 \u21205 \u33287 \u29105 \u24773 " \},\
+      \{ key: "cups", zh: "\uc0\u32854 \u26479 ", en: "Cups", icon: "\u55356 \u57286 ", bg: "#e7f5ff", accent: "#228be6", domain: "\u24773 \u24863 \u33287 \u20154 \u38555 " \},\
+      \{ key: "swords", zh: "\uc0\u23542 \u21133 ", en: "Swords", icon: "\u9876 \u65039 ", bg: "#f3f0ff", accent: "#7950f2", domain: "\u24605 \u32173 \u33287 \u27770 \u26039 " \},\
+      \{ key: "pentacles", zh: "\uc0\u37666 \u24163 ", en: "Pentacles", icon: "\u55358 \u56985 ", bg: "#ebfbee", accent: "#2f9e44", domain: "\u23526 \u21209 \u33287 \u36001 \u23500 " \}\
+    ];\
+\
+    const RANKS = [\
+      ["\uc0\u29579 \u29260 ", "Ace", "\u20840 \u26032 \u22865 \u27231 \u33287 \u24375 \u22823 \u36215 \u27493 \u33021 \u37327 ", "\u36215 \u27493 \u24310 \u36978 \u65292 \u38656 \u37325 \u26032 \u32858 \u28966 \u36039 \u28304 "],\
+      ["\uc0\u20108 ", "Two", "\u35215 \u21123 \u34253 \u22294 \u33287 \u24179 \u34913 \u36984 \u25799 ", "\u29494 \u35947 \u25289 \u25199 \u65292 \u38656 \u35201 \u26524 \u26039 \u21462 \u25448 "],\
+      ["\uc0\u19977 ", "Three", "\u21021 \u27493 \u25104 \u26524 \u33287 \u22296 \u38538 \u21332 \u20316 ", "\u36914 \u24230 \u20998 \u27495 \u65292 \u38656 \u21152 \u24375 \u28317 \u36890 \u37197 \u21512 "],\
+      ["\uc0\u22235 ", "Four", "\u31337 \u22266 \u22522 \u30990 \u33287 \u38542 \u27573 \u24615 \u23433 \u24515 ", "\u36942 \u26044 \u20445 \u23432 \u65292 \u23567 \u24515 \u38519 \u20837 \u33298 \u36969 \u22280 "],\
+      ["\uc0\u20116 ", "Five", "\u33391 \u24615 \u31478 \u29229 \u33287 \u31361 \u30772 \u30952 \u32244 ", "\u36991 \u20813 \u28961 \u35586 \u28040 \u32791 \u65292 \u23560 \u27880 \u26680 \u24515 \u30446 \u27161 "],\
+      ["\uc0\u20845 ", "Six", "\u29554 \u24471 \u32943 \u23450 \u33287 \u38918 \u21033 \u25512 \u36914 ", "\u21029 \u22240 \u23567 \u25104 \u39686 \u25032 \u65292 \u27880 \u24847 \u22806 \u30028 \u35413 \u20729 "],\
+      ["\uc0\u19971 ", "Seven", "\u22533 \u25345 \u31435 \u22580 \u33287 \u31574 \u30053 \u25033 \u23565 ", "\u24863 \u21040 \u30130 \u24970 \u26178 \u65292 \u36969 \u26178 \u35519 \u25972 \u25136 \u34899 "],\
+      ["\uc0\u20843 ", "Eight", "\u39640 \u36895 \u36914 \u23637 \u33287 \u23560 \u27880 \u31934 \u36914 ", "\u31680 \u22863 \u36942 \u24613 \u65292 \u30041 \u24847 \u32048 \u31680 \u36986 \u28431 "],\
+      ["\uc0\u20061 ", "Nine", "\u25509 \u36817 \u22291 \u28415 \u33287 \u21402 \u23526 \u32047 \u31309 ", "\u26368 \u24460 \u38364 \u38957 \u20445 \u25345 \u32784 \u24515 \u33287 \u38450 \u20633 "],\
+      ["\uc0\u21313 ", "Ten", "\u35920 \u30889 \u25910 \u31339 \u33287 \u38542 \u27573 \u22823 \u25104 ", "\u36012 \u20219 \u20559 \u37325 \u65292 \u23416 \u26371 \u36969 \u24230 \u20998 \u25812 \u22739 \u21147 "],\
+      ["\uc0\u20365 \u32773 ", "Page", "\u22909 \u22855 \u23416 \u32722 \u33287 \u22909 \u28040 \u24687 \u38477 \u33256 ", "\u24819 \u27861 \u31258 \u23273 \u65292 \u20808 \u25171 \u22909 \u22522 \u26412 \u21151 "],\
+      ["\uc0\u39438 \u22763 ", "Knight", "\u31309 \u26997 \u20986 \u25802 \u33287 \u24555 \u36895 \u34892 \u21205 ", "\u34892 \u21205 \u30053 \u39023 \u34909 \u21205 \u65292 \u19977 \u24605 \u32780 \u24460 \u34892 "],\
+      ["\uc0\u30343 \u21518 ", "Queen", "\u25104 \u29087 \u39749 \u21147 \u33287 \u28331 \u26580 \u25484 \u25511 ", "\u36942 \u24230 \u25805 \u24515 \u65292 \u20808 \u25226 \u37325 \u24515 \u25918 \u22238 \u33258 \u24049 "],\
+      ["\uc0\u22283 \u29579 ", "King", "\u23560 \u26989 \u27402 \u23041 \u33287 \u22823 \u23616 \u35222 \u37326 ", "\u25511 \u21046 \u24958 \u36942 \u24375 \u65292 \u22810 \u32893 \u21462 \u21508 \u26041 \u24847 \u35211 "]\
+    ];\
+\
+    const ALL_78_CARDS = [];\
+    MAJOR_ARCANA.forEach((m, idx) => \{\
+      ALL_78_CARDS.push(\{\
+        id: `M$\{idx\}`,\
+        nameZh: m[0],\
+        nameEn: m[1],\
+        icon: m[2],\
+        bg: m[3],\
+        accent: m[4],\
+        upMeaning: m[5],\
+        revMeaning: m[6],\
+        arcana: "major"\
+      \});\
+    \});\
+    SUITS.forEach(s => \{\
+      RANKS.forEach((r, idx) => \{\
+        ALL_78_CARDS.push(\{\
+          id: `$\{s.key\}_$\{idx + 1\}`,\
+          nameZh: `$\{s.zh\}$\{r[0]\}`,\
+          nameEn: `$\{r[1]\} of $\{s.en\}`,\
+          icon: s.icon,\
+          bg: s.bg,\
+          accent: s.accent,\
+          upMeaning: `$\{s.domain\}\uc0\u21576 \u29694 \u12300 $\{r[2]\}\u12301 `,\
+          revMeaning: `$\{s.domain\}\uc0\u25552 \u37266 \u12300 $\{r[3]\}\u12301 `,\
+          arcana: s.key\
+        \});\
+      \});\
+    \});\
+\
+    // ==========================================\
+    // 2. \uc0\u26085 \u24335 \u21205 \u28459 \u21487 \u24859  Q \u29256  SVG \u29260 \u38754 \u29983 \u25104 \u22120 \
+    // ==========================================\
+    function generateChibiCardSVG(card) \{\
+      const hairColors = ["#5c4b7d", "#ff87ab", "#4dabf7", "#ffa94d", "#63e6be", "#b197fc"];\
+      const hash = card.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);\
+      const hair = hairColors[hash % hairColors.length];\
+      return `\
+        <svg viewBox="0 0 150 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">\
+          <defs>\
+            <linearGradient id="bg_$\{card.id\}" x1="0" y1="0" x2="0" y2="1">\
+              <stop offset="0%" stop-color="$\{card.bg\}" />\
+              <stop offset="100%" stop-color="#ffffff" />\
+            </linearGradient>\
+          </defs>\
+          <rect x="0" y="0" width="150" height="230" fill="url(#bg_$\{card.id\})" />\
+          <rect x="6" y="6" width="138" height="218" rx="10" fill="none" stroke="$\{card.accent\}" stroke-width="2" stroke-dasharray="4 3" opacity="0.65" />\
+\
+          <!-- \uc0\u38275 \u20142 \u21205 \u28459 \u26143 \u26143  -->\
+          <text x="16" y="28" font-size="14">\uc0\u10024 </text>\
+          <text x="120" y="30" font-size="12">\uc0\u55356 \u57144 </text>\
+          <circle cx="75" cy="92" r="46" fill="#ffffff" opacity="0.72" />\
+\
+          <!-- Q\uc0\u29256 \u35282 \u33394 \u38957 \u39662 \u24460 \u23652  -->\
+          <ellipse cx="75" cy="84" rx="34" ry="32" fill="$\{hair\}" />\
+          <!-- Q\uc0\u29256 \u23567 \u36523 \u39636  -->\
+          <path d="M52 135 Q75 118 98 135 L103 162 Q75 170 47 162 Z" fill="$\{card.accent\}" opacity="0.9" />\
+          <circle cx="75" cy="144" r="6" fill="#fff3bf" />\
+\
+          <!-- Q\uc0\u29256 \u22291 \u22291 \u33225 \u34507  -->\
+          <ellipse cx="75" cy="92" rx="28" ry="25" fill="#fff0e5" />\
+          <!-- \uc0\u21129 \u28023  -->\
+          <path d="M46 86 Q56 62 75 64 Q94 62 104 86 Q95 75 84 82 Q75 72 66 82 Q55 75 46 86 Z" fill="$\{hair\}" />\
+          <!-- \uc0\u21487 \u24859 \u22823 \u30524 \u30555  (\u21205 \u28459 \u39640 \u20809 ) -->\
+          <ellipse cx="63" cy="95" rx="5.2" ry="6.2" fill="#3b2d4a" />\
+          <ellipse cx="87" cy="95" rx="5.2" ry="6.2" fill="#3b2d4a" />\
+          <circle cx="61.5" cy="93" r="2" fill="#ffffff" />\
+          <circle cx="85.5" cy="93" r="2" fill="#ffffff" />\
+          <circle cx="64.5" cy="98" r="1" fill="#ffffff" />\
+          <circle cx="88.5" cy="98" r="1" fill="#ffffff" />\
+          <!-- \uc0\u31881 \u23273 \u33134 \u32005 \u33287 \u24494 \u31505  -->\
+          <ellipse cx="55" cy="102" rx="5" ry="2.8" fill="#ff87ab" opacity="0.55" />\
+          <ellipse cx="95" cy="102" rx="5" ry="2.8" fill="#ff87ab" opacity="0.55" />\
+          <path d="M70 103 Q75 108 80 103" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" />\
+\
+          <!-- \uc0\u38957 \u38914 \u39166 \u21697  / \u20027 \u38988 \u22294 \u31034  -->\
+          <text x="75" y="54" text-anchor="middle" font-size="24">$\{card.icon\}</text>\
+\
+          <!-- \uc0\u24213 \u37096 \u29260 \u21517 \u29260 \u26694  -->\
+          <rect x="14" y="176" width="122" height="40" rx="10" fill="#ffffff" stroke="$\{card.accent\}" stroke-width="1.8" />\
+          <text x="75" y="194" text-anchor="middle" font-size="13" font-weight="800" fill="#3b2d4a">$\{card.nameZh\}</text>\
+          <text x="75" y="209" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7c5c94">$\{card.nameEn\}</text>\
+        </svg>\
+      `;\
+    \}\
+\
+    function createPokerBackHTML() \{\
+      return `\
+        <div class="tarot-back">\
+          <div class="poker-pattern">\
+            <div class="poker-corner"><span>\uc0\u9824 </span><span>\u9829 </span></div>\
+            <div class="poker-center">\uc0\u10022 </div>\
+            <div class="poker-corner"><span>\uc0\u9830 </span><span>\u9827 </span></div>\
+          </div>\
+        </div>\
+      `;\
+    \}\
+\
+    // ==========================================\
+    // 3. \uc0\u25033 \u29992 \u31243 \u24335 \u29376 \u24907 \u31649 \u29702 \
+    // ==========================================\
+    let selectedCategory = null;\
+    let currentDeck = [];\
+    let lastDeckSignature = "";\
+    let chosenCards = []; // \uc0\u26368 \u22810  3 \u24373 \u65306 \{ ...card, userFlippedCount: 0 \}\
+    let isShuffling = false;\
+\
+    const screens = \{\
+      1: document.getElementById("screen1"),\
+      2: document.getElementById("screen2"),\
+      3: document.getElementById("screen3")\
+    \};\
+\
+    function showScreen(num) \{\
+      Object.values(screens).forEach(s => s.classList.remove("active"));\
+      screens[num].classList.add("active");\
+      window.scrollTo(\{ top: 0, behavior: "smooth" \});\
+    \}\
+\
+    // ==========================================\
+    // \uc0\u31532 \u19968 \u29256 \u20114 \u21205 \
+    // ==========================================\
+    document.querySelectorAll(".cat-btn").forEach(btn => \{\
+      btn.addEventListener("click", () => \{\
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("selected"));\
+        btn.classList.add("selected");\
+        selectedCategory = btn.dataset.cat;\
+        document.getElementById("startBtn").disabled = false;\
+      \});\
+    \});\
+\
+    document.getElementById("startBtn").addEventListener("click", () => \{\
+      showScreen(2);\
+      startShuffleSequence();\
+    \});\
+\
+    // ==========================================\
+    // \uc0\u31532 \u20108 \u29256 \u65306 78 \u24373 \u27927 \u29260 \u21205 \u30059 \u65288 \u25955 \u38283  -> Poker \u25490 \u21015 \u65289 \u33287 \u25277 \u21345 \
+    // ==========================================\
+    function generateUniqueShuffledDeck() \{\
+      let deck, sig;\
+      do \{\
+        deck = ALL_78_CARDS.map(c => (\{\
+          ...c,\
+          isReversed: Math.random() < 0.5,\
+          userFlipped: false\
+        \}));\
+        for (let i = deck.length - 1; i > 0; i--) \{\
+          const j = Math.floor(Math.random() * (i + 1));\
+          [deck[i], deck[j]] = [deck[j], deck[i]];\
+        \}\
+        sig = deck.map(c => `$\{c.id\}$\{c.isReversed ? "R" : "U"\}`).join("|");\
+      \} while (sig === lastDeckSignature);\
+      lastDeckSignature = sig;\
+      return deck;\
+    \}\
+\
+    function resetSlotsUI() \{\
+      chosenCards = [];\
+      document.getElementById("revealBtn").disabled = true;\
+      for (let i = 0; i < 3; i++) \{\
+        const box = document.querySelector(`.slot-box[data-slot="$\{i\}"]`);\
+        box.innerHTML = `\uc0\u31532  $\{i + 1\} \u24373 \u29260 `;\
+        const tag = document.getElementById(`flipTag$\{i\}`);\
+        tag.textContent = "\uc0\u23578 \u26410 \u25277 \u21462 ";\
+        tag.classList.remove("toggled");\
+      \}\
+    \}\
+\
+    function startShuffleSequence() \{\
+      if (isShuffling) return;\
+      isShuffling = true;\
+      resetSlotsUI();\
+\
+      const stage = document.getElementById("deckStage");\
+      const viewport = document.getElementById("deckViewport");\
+      const status = document.getElementById("stageStatus");\
+      const reshuffleBtn = document.getElementById("reshuffleBtn");\
+      reshuffleBtn.disabled = true;\
+\
+      currentDeck = generateUniqueShuffledDeck();\
+      stage.innerHTML = "";\
+      stage.style.width = "100%";\
+      viewport.scrollLeft = 0;\
+\
+      status.textContent = `\uc0\u55356 \u57088  \u27491 \u22312 \u28858 \u12304 $\{selectedCategory\}\u12305 \u27927 \u29260 \u65288 78 \u24373 \u29260 \u38568 \u27231 \u25955 \u38283 \u20006 \u19978 \u19979 \u20498 \u36681 \u65289 ...`;\
+\
+      const vw = viewport.clientWidth || 340;\
+      const cardEls = [];\
+\
+      // \uc0\u24314 \u31435  78 \u24373 \u29260 \u20006 \u20808 \u25918 \u21040 \u20013 \u22830 \
+      currentDeck.forEach((card, idx) => \{\
+        const el = document.createElement("div");\
+        el.className = "deck-card";\
+        el.dataset.index = idx;\
+        el.innerHTML = createPokerBackHTML();\
+        el.style.left = `$\{vw / 2 - 56\}px`;\
+        el.style.top = `36px`;\
+        el.style.zIndex = idx + 1;\
+        el.style.transform = `rotate($\{card.isReversed ? 180 : 0\}deg)`;\
+        stage.appendChild(el);\
+        cardEls.push(el);\
+      \});\
+\
+      // \uc0\u38542 \u27573 \u19968 \u65306 \u25955 \u38283 \u21205 \u30059 \
+      requestAnimationFrame(() => \{\
+        setTimeout(() => \{\
+          cardEls.forEach((el, idx) => \{\
+            const randX = Math.random() * Math.max(vw - 120, 180);\
+            const randY = 8 + Math.random() * 58;\
+            const randRot = (Math.random() * 360 - 180).toFixed(1);\
+            el.style.left = `$\{randX\}px`;\
+            el.style.top = `$\{randY\}px`;\
+            el.style.transform = `rotate($\{randRot\}deg)`;\
+          \});\
+        \}, 60);\
+      \});\
+\
+      // \uc0\u38542 \u27573 \u20108 \u65306 Poker \u33324 \u25972 \u40778 \u25490 \u21015 \u65288 \u27243 \u21521 \u25159 \u24418 \u38263 \u38499 \u65292 \u26041 \u20415 \u25163 \u25351 \u24038 \u21491 \u28369 \u21205 \u25361 \u36984 \u65289 \
+      setTimeout(() => \{\
+        status.textContent = "\uc0\u55356 \u56527  \u27491 \u22312 \u25490 \u21015 \u25104  Poker \u29260 \u38499 ...";\
+        const spacing = 26;\
+        const totalWidth = Math.max(vw, 78 * spacing + 130);\
+        stage.style.width = `$\{totalWidth\}px`;\
+\
+        cardEls.forEach((el, idx) => \{\
+          const leftPos = 24 + idx * spacing;\
+          // \uc0\u24494 \u24494 \u30340 \u25778 \u20811 \u24359 \u24230 \u24863 \
+          const archOffset = Math.sin((idx / 77) * Math.PI) * -14;\
+          const baseRot = currentDeck[idx].isReversed ? 180 : 0;\
+          el.style.left = `$\{leftPos\}px`;\
+          el.style.top = `$\{42 + archOffset\}px`;\
+          el.style.transform = `rotate($\{baseRot\}deg)`;\
+          el.classList.add("poker-ready");\
+\
+          el.addEventListener("click", () => handlePickCard(idx, el));\
+        \});\
+\
+        setTimeout(() => \{\
+          status.textContent = `\uc0\u10024  \u27927 \u29260 \u23436 \u25104 \u65281 \u35531 \u29992 \u25163 \u25351 \u24478  78 \u24373 \u29260 \u20013 \u36880 \u19968 \u25277 \u20986  3 \u24373 \u65288 \u24050 \u36984  0/3\u65289 `;\
+          isShuffling = false;\
+          reshuffleBtn.disabled = false;\
+        \}, 650);\
+      \}, 850);\
+    \}\
+\
+    function handlePickCard(deckIndex, el) \{\
+      if (isShuffling || chosenCards.length >= 3) return;\
+      el.classList.add("drawn");\
+\
+      const picked = \{ ...currentDeck[deckIndex] \};\
+      const slotIdx = chosenCards.length;\
+      chosenCards.push(picked);\
+\
+      const box = document.querySelector(`.slot-box[data-slot="$\{slotIdx\}"]`);\
+      box.innerHTML = `<div class="slot-card-inner" id="slotInner$\{slotIdx\}">$\{createPokerBackHTML()\}</div>`;\
+\
+      const tag = document.getElementById(`flipTag$\{slotIdx\}`);\
+      tag.textContent = "\uc0\u40670 \u29260 \u21487 \u19978 \u19979 \u20498 \u36681  \u8635 ";\
+\
+      const status = document.getElementById("stageStatus");\
+      if (chosenCards.length < 3) \{\
+        status.textContent = `\uc0\u10024  \u24050 \u25277 \u20986  $\{chosenCards.length\}/3 \u24373 \u65292 \u35531 \u32380 \u32396 \u25277 \u21462 \u65281 `;\
+      \} else \{\
+        status.textContent = "\uc0\u55356 \u57225  \u24050 \u36984 \u28415  3 \u24373 \u29260 \u65281 \u20320 \u21487 \u20197 \u40670 \u36984 \u29260 \u24213 \u12300 \u19978 \u19979 \u20498 \u36681 \u12301 \u12289 \u37325 \u26032 \u27927 \u29260 \u25110 \u20844 \u20296 \u32080 \u26524 ";\
+        document.getElementById("revealBtn").disabled = false;\
+      \}\
+    \}\
+\
+    // \uc0\u40670 \u25802 \u24050 \u36984 \u21345 \u27133 \u36914 \u34892 \u12300 \u19978 \u19979 \u20498 \u36681 \u12301 \
+    document.querySelectorAll(".slot-box").forEach(box => \{\
+      box.addEventListener("click", () => \{\
+        const slotIdx = Number(box.dataset.slot);\
+        if (!chosenCards[slotIdx]) return;\
+        const card = chosenCards[slotIdx];\
+        card.isReversed = !card.isReversed;\
+        card.userFlipped = !card.userFlipped;\
+\
+        const inner = document.getElementById(`slotInner$\{slotIdx\}`);\
+        inner.classList.toggle("flipped-upside-down", card.userFlipped);\
+\
+        const tag = document.getElementById(`flipTag$\{slotIdx\}`);\
+        tag.textContent = card.userFlipped ? "\uc0\u24050 \u19978 \u19979 \u20498 \u36681  \u8635 " : "\u40670 \u29260 \u21487 \u19978 \u19979 \u20498 \u36681  \u8635 ";\
+        tag.classList.toggle("toggled", card.userFlipped);\
+      \});\
+    \});\
+\
+    document.getElementById("reshuffleBtn").addEventListener("click", startShuffleSequence);\
+\
+    // ==========================================\
+    // \uc0\u31532 \u19977 \u29256 \u65306 \u36880 \u19968 \u38283 \u29260  + Gemini API / Enterprise \u20998 \u26512 \
+    // ==========================================\
+    document.getElementById("revealBtn").addEventListener("click", () => \{\
+      showScreen(3);\
+      runRevealAndAnalyze();\
+    \});\
+\
+    async function runRevealAndAnalyze() \{\
+      const positions = ["\uc0\u31532 \u19968 \u24373 \u65306 2027 \u22522 \u30990 \u33021 \u37327 ", "\u31532 \u20108 \u24373 \u65306 \u38364 \u37749 \u36681 \u25240 \u33287 \u25361 \u25136 ", "\u31532 \u19977 \u24373 \u65306 2027 \u26368 \u32066 \u23637 \u26395 "];\
+      document.getElementById("resultTitle").textContent = `\uc0\u10024  2027 \u24180 \u12304 $\{selectedCategory\}\u12305 \u22612 \u32645 \u21344 \u21340 \u32080 \u26524  \u10024 `;\
+\
+      const revealRow = document.getElementById("revealRow");\
+      revealRow.innerHTML = "";\
+\
+      chosenCards.forEach((card, i) => \{\
+        const item = document.createElement("div");\
+        item.className = "reveal-item";\
+        item.innerHTML = `\
+          <div class="reveal-pos">$\{positions[i]\}</div>\
+          <div class="flip-scene">\
+            <div class="flip-card" id="flipCard$\{i\}">\
+              <div class="flip-face back">$\{createPokerBackHTML()\}</div>\
+              <div class="flip-face front">\
+                <div class="card-art-wrap $\{card.isReversed ? "reversed" : ""\}">\
+                  $\{generateChibiCardSVG(card)\}\
+                </div>\
+              </div>\
+            </div>\
+          </div>\
+          <div class="card-caption" id="cap$\{i\}" style="opacity:0;transition:opacity 0.4s;">\
+            $\{card.nameZh\}\
+          </div>\
+          <span class="badge-orient $\{card.isReversed ? "badge-rev" : "badge-up"\}" id="ori$\{i\}" style="opacity:0;transition:opacity 0.4s;">\
+            $\{card.isReversed ? "\uc0\u36870 \u20301  (Reversed)" : "\u27491 \u20301  (Upright)"\}\
+          </span>\
+        `;\
+        revealRow.appendChild(item);\
+      \});\
+\
+      const dialogue = document.getElementById("dialogueContent");\
+      const modeTag = document.getElementById("apiModeTag");\
+      dialogue.textContent = "\uc0\u55357 \u56622  \u27491 \u22312 \u36880 \u19968 \u25581 \u38283 \u20320 \u30340 \u19977 \u24373 \u21629 \u36939 \u20043 \u29260 ...";\
+      modeTag.textContent = "\uc0\u38283 \u29260 \u20013 ...";\
+\
+      // \uc0\u19977 \u24373 \u29260 \u36880 \u19968 \u25171 \u38283 \
+      for (let i = 0; i < 3; i++) \{\
+        await new Promise(r => setTimeout(r, 650));\
+        document.getElementById(`flipCard$\{i\}`).classList.add("is-open");\
+        document.getElementById(`cap$\{i\}`).style.opacity = "1";\
+        document.getElementById(`ori$\{i\}`).style.opacity = "1";\
+      \}\
+\
+      await new Promise(r => setTimeout(r, 500));\
+      dialogue.textContent = `\uc0\u10024  \u27491 \u22312 \u36879 \u36942  Gemini \u20998 \u26512 \u20320 \u30340  2027 \u24180 \u12304 $\{selectedCategory\}\u12305 \u36939 \u21218 \u65292 \u35531 \u31245 \u20505 ...`;\
+\
+      const analysisText = await fetchTarotAnalysis(selectedCategory, chosenCards);\
+      typewriterEffect(dialogue, analysisText);\
+    \}\
+\
+    async function fetchTarotAnalysis(category, cards) \{\
+      const proxyUrl = localStorage.getItem("tarot_proxy_url") || "";\
+      const apiKey = localStorage.getItem("tarot_gemini_key") || "";\
+      const modeTag = document.getElementById("apiModeTag");\
+\
+      const cardSummary = cards.map((c, idx) =>\
+        `\uc0\u31532 $\{idx + 1\}\u24373 \u65306 $\{c.nameZh\} ($\{c.nameEn\}) - $\{c.isReversed ? "\u36870 \u20301 " : "\u27491 \u20301 "\}`\
+      ).join("\\n");\
+\
+      const prompt = `\uc0\u20320 \u26159 \u19968 \u20301 \u28331 \u26262 \u21487 \u24859 \u12289 \u23500 \u26377 \u27934 \u23519 \u21147 \u30340 \u26085 \u24335 \u21205 \u28459 \u39080 \u26684 \u22612 \u32645 \u21344 \u21340 \u24107 \u12290 \
+\uc0\u20170 \u22825 \u26159  2026 \u24180  12 \u26376  24 \u26085 \u65292 \u35531 \u37341 \u23565 \u20351 \u29992 \u32773 \u30340 \u12300 \u26126 \u24180  2027 \u24180 \u12304 $\{category\}\u12305 \u36939 \u21218 \u12301 \u36914 \u34892 \u28145 \u24230 \u22612 \u32645 \u21344 \u21340 \u20998 \u26512 \u12290 \
+\
+\uc0\u20351 \u29992 \u32773 \u25277 \u20986 \u30340 \u19977 \u24373 \u22612 \u32645 \u29260 \u22914 \u19979 \u65306 \
+$\{cardSummary\}\
+\
+\uc0\u35531 \u29992 \u32321 \u39636 \u20013 \u25991 \u65288 \u39321 \u28207 \u35242 \u20999 \u33258 \u28982 \u35486 \u27683 \u65289 \u36664 \u20986 \u65306 \
+1. \uc0\u12304 2027 \u24180 \u25972 \u39636 \u36939 \u21218 \u32317 \u35413 \u12305 \u65288 \u20808 \u32102 \u19968 \u21477 \u37325 \u40670 \u32080 \u35542 \u65289 \
+2. \uc0\u12304 \u19977 \u24373 \u29260 \u36880 \u24373 \u35299 \u35712 \u12305 \u65288 \u32080 \u21512  2027 \u24180 \u30340 $\{category\}\u24773 \u22659 \u33287 \u27491 \u36870 \u20301 \u21547 \u32681 \u65289 \
+3. \uc0\u12304 2027 \u24180 \u38283 \u36939 \u34892 \u21205 \u24314 \u35696 \u12305 \u65288 \u32102 \u20986  2-3 \u20491 \u20855 \u39636 \u21487 \u22519 \u34892 \u30340 \u24314 \u35696 \u65289 `;\
+\
+      // \uc0\u26041 \u24335  A\u65306 \u21628 \u21483  Gemini Enterprise / Vertex AI \u33258 \u24314 \u24460 \u31471  Proxy\
+      if (proxyUrl) \{\
+        try \{\
+          modeTag.textContent = "\uc0\u24050 \u36899 \u32218 \u65306 Gemini Enterprise Proxy";\
+          const res = await fetch(proxyUrl, \{\
+            method: "POST",\
+            headers: \{ "Content-Type": "application/json" \},\
+            body: JSON.stringify(\{ category, targetYear: 2027, date: "2026-12-24", cards, prompt \})\
+          \});\
+          if (!res.ok) throw new Error(`HTTP $\{res.status\}`);\
+          const data = await res.json();\
+          return data.analysis || data.text || JSON.stringify(data);\
+        \} catch (err) \{\
+          modeTag.textContent = "Proxy \uc0\u36899 \u32218 \u22833 \u25943 \u65292 \u24050 \u20999 \u25563 \u20839 \u24314 \u35299 \u29260 ";\
+          return buildLocalFallbackReading(category, cards, `\uc0\u65288 \u20633 \u35387 \u65306 Proxy \u36899 \u32218 \u22833 \u25943 \u65306 $\{err.message\}\u65289 \\n\\n`);\
+        \}\
+      \}\
+\
+      // \uc0\u26041 \u24335  B\u65306 \u30452 \u25509 \u21628 \u21483  Gemini API\
+      if (apiKey) \{\
+        try \{\
+          modeTag.textContent = "\uc0\u24050 \u36899 \u32218 \u65306 Gemini API";\
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$\{encodeURIComponent(apiKey)\}`;\
+          const res = await fetch(endpoint, \{\
+            method: "POST",\
+            headers: \{ "Content-Type": "application/json" \},\
+            body: JSON.stringify(\{\
+              contents: [\{ parts: [\{ text: prompt \}] \}]\
+            \})\
+          \});\
+          if (!res.ok) throw new Error(`HTTP $\{res.status\}`);\
+          const data = await res.json();\
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;\
+          if (text) return text;\
+          throw new Error("\uc0\u26410 \u21462 \u24471 \u26377 \u25928 \u22238 \u35206 ");\
+        \} catch (err) \{\
+          modeTag.textContent = "API \uc0\u21628 \u21483 \u22833 \u25943 \u65292 \u24050 \u20999 \u25563 \u20839 \u24314 \u35299 \u29260 ";\
+          return buildLocalFallbackReading(category, cards, `\uc0\u65288 \u20633 \u35387 \u65306 Gemini API \u21628 \u21483 \u22833 \u25943 \u65306 $\{err.message\}\u65289 \\n\\n`);\
+        \}\
+      \}\
+\
+      // \uc0\u26041 \u24335  C\u65306 \u26410 \u35373 \u23450  API \u26178 \u30340 \u20839 \u24314  2027 \u26234 \u24935 \u35299 \u29260 \
+      modeTag.textContent = "\uc0\u23637 \u31034 \u27169 \u24335 \u65288 \u21487 \u26044 \u21491 \u19978 \u35282 \u32129 \u23450  Gemini API\u65289 ";\
+      return buildLocalFallbackReading(category, cards, "");\
+    \}\
+\
+    function buildLocalFallbackReading(category, cards, prefix) \{\
+      const c1 = cards[0], c2 = cards[1], c3 = cards[2];\
+      const m1 = c1.isReversed ? c1.revMeaning : c1.upMeaning;\
+      const m2 = c2.isReversed ? c2.revMeaning : c2.upMeaning;\
+      const m3 = c3.isReversed ? c3.revMeaning : c3.upMeaning;\
+\
+      return `$\{prefix\}\uc0\u55356 \u57119  \u12304 2027 \u24180 $\{category\}\u36939 \u21218 \u32317 \u35413 \u12305 \
+\uc0\u24478 \u20170 \u22825 \u65288 2026 \u24180  12 \u26376  24 \u26085 \u65289 \u36993 \u20837  2027 \u24180 \u65292 \u20320 \u30340 $\{category\}\u36939 \u21218 \u23559 \u21576 \u29694 \u12300 \u20808 \u25972 \u29702 \u27493 \u35519 \u12289 \u20013 \u27573 \u31361 \u30772 \u12289 \u24180 \u24213 \u25910 \u25104 \u12301 \u30340 \u25104 \u38263 \u26354 \u32218 \u65281 \u36889 \u19977 \u24373 \u29260 \u25552 \u37266 \u20320 \u65306 \u21482 \u35201 \u25235 \u32202 \u26680 \u24515 \u26041 \u21521 \u65292 2027 \u24180 \u23559 \u26371 \u26159 \u24456 \u26377 \u25104 \u23601 \u24863 \u30340 \u19968 \u24180 \u12290 \
+\
+\uc0\u55356 \u56527  \u12304 \u19977 \u24373 \u22612 \u32645 \u29260 \u36880 \u24373 \u35299 \u35712 \u12305 \
+1\uc0\u65039 \u8419  \u31532 \u19968 \u24373 \u65372 $\{c1.nameZh\}\u65288 $\{c1.isReversed ? "\u36870 \u20301 " : "\u27491 \u20301 "\}\u65289 \
+\uc0\u20195 \u34920  2027 \u24180 \u21021 \u30340 \u36215 \u40670 \u33021 \u37327 \u65306 $\{m1\}\u12290 \u24314 \u35696 \u20320 \u22312 \u24180 \u21021 \u20808 \u28858 \u33258 \u24049 \u30340 $\{category\}\u23450 \u19979 \u28165 \u26224 \u30446 \u27161 \u65292 \u19981 \u35201 \u34987 \u30701 \u26399 \u38620 \u35338 \u24178 \u25854 \u12290 \
+\
+2\uc0\u65039 \u8419  \u31532 \u20108 \u24373 \u65372 $\{c2.nameZh\}\u65288 $\{c2.isReversed ? "\u36870 \u20301 " : "\u27491 \u20301 "\}\u65289 \
+\uc0\u20195 \u34920  2027 \u24180 \u20013 \u27573 \u30340 \u38364 \u37749 \u32771 \u39511 \u33287 \u36681 \u27231 \u65306 $\{m2\}\u12290 \u36889 \u26159 \u27770 \u23450 \u20840 \u24180 \u39640 \u24230 \u30340 \u36681 \u25240 \u40670 \u65292 \u20445 \u25345 \u24392 \u24615 \u33287 \u20027 \u21205 \u20986 \u25802 \u26371 \u28858 \u20320 \u24118 \u20358 \u22909 \u28040 \u24687 \u12290 \
+\
+3\uc0\u65039 \u8419  \u31532 \u19977 \u24373 \u65372 $\{c3.nameZh\}\u65288 $\{c3.isReversed ? "\u36870 \u20301 " : "\u27491 \u20301 "\}\u65289 \
+\uc0\u20195 \u34920  2027 \u24180 \u19979 \u38542 \u27573 \u30340 \u26368 \u32066 \u23637 \u26395 \u65306 $\{m3\}\u12290 \u21482 \u35201 \u29100 \u36942 \u35519 \u25972 \u26399 \u65292 \u20320 \u25152 \u20184 \u20986 \u30340 \u24515 \u34880 \u22312  2027 \u24180 \u24213 \u23559 \u26371 \u36681 \u21270 \u28858 \u30475 \u24471 \u21040 \u30340 \u23526 \u36074 \u25910 \u31339 \u65281 \
+\
+\uc0\u55357 \u56481  \u12304 2027 \u24180 \u38283 \u36939 \u34892 \u21205 \u24314 \u35696 \u12305 \
+\'95 \uc0\u25226 \u25569  2027 \u24180 \u31532 \u19968 \u23395 \u30340 \u35215 \u21123 \u40643 \u37329 \u26399 \u65292 \u25226 $\{category\}\u30456 \u38364 \u30446 \u27161 \u25286 \u35299 \u25104 \u27599 \u26376 \u21487 \u36861 \u36452 \u30340 \u23567 \u37324 \u31243 \u30865 \u12290 \
+\'95 \uc0\u36935 \u21040 \u36870 \u20301 \u29260 \u25552 \u37266 \u30340 \u35506 \u38988 \u26178 \u65292 \u20808 \u20572 \u19968 \u20572 \u28145 \u21628 \u21560 \u65292 \u21029 \u24613 \u33879 \u20570 \u34909 \u21205 \u27770 \u23450 \u12290 \
+\'95 \uc0\u40670 \u25802 \u21491 \u19978 \u35282 \u12300 \u9881 \u65039  Gemini API \u35373 \u23450 \u12301 \u36664 \u20837 \u20320 \u30340  Gemini Enterprise Proxy \u25110  API Key\u65292 \u21363 \u21487 \u35299 \u37782 \u26356 \u28145 \u20837 \u30340  AI \u23560 \u23660 \u38263 \u31687 \u21344 \u21340 \u20998 \u26512 \u65281 `;\
+    \}\
+\
+    function typewriterEffect(el, text) \{\
+      el.textContent = "";\
+      let idx = 0;\
+      const timer = setInterval(() => \{\
+        el.textContent += text.slice(idx, idx + 4);\
+        idx += 4;\
+        if (idx >= text.length) clearInterval(timer);\
+      \}, 16);\
+    \}\
+\
+    // \uc0\u22238 \u21040 \u20027 \u38913 \
+    document.getElementById("homeBtn").addEventListener("click", () => \{\
+      selectedCategory = null;\
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("selected"));\
+      document.getElementById("startBtn").disabled = true;\
+      showScreen(1);\
+    \});\
+\
+    // ==========================================\
+    // API \uc0\u35373 \u23450 \u24392 \u31383 \u37007 \u36655 \
+    // ==========================================\
+    const modal = document.getElementById("settingsModal");\
+    document.getElementById("openSettingsBtn").addEventListener("click", () => \{\
+      document.getElementById("proxyUrlInput").value = localStorage.getItem("tarot_proxy_url") || "";\
+      document.getElementById("apiKeyInput").value = localStorage.getItem("tarot_gemini_key") || "";\
+      modal.classList.add("open");\
+    \});\
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));\
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => \{\
+      localStorage.setItem("tarot_proxy_url", document.getElementById("proxyUrlInput").value.trim());\
+      localStorage.setItem("tarot_gemini_key", document.getElementById("apiKeyInput").value.trim());\
+      modal.classList.remove("open");\
+      alert("\uc0\u35373 \u23450 \u24050 \u20786 \u23384 \u65281 \u19979 \u27425 \u20844 \u20296 \u32080 \u26524 \u26178 \u21363 \u26371 \u22871 \u29992 \u12290 ");\
+    \});\
+  </script>\
+</body>\
+</html>\
+}
