@@ -121,8 +121,48 @@
     .hero-sub {
       font-size: 0.95rem;
       color: #6b5b7b;
+      margin-bottom: 18px;
+    }
+    .section-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin: 0 0 10px;
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    /* 新增：塔羅牌畫風選擇器 */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
       margin-bottom: 22px;
     }
+    .style-btn {
+      background: #fff;
+      border: 3px solid #f1e6ff;
+      border-radius: 18px;
+      padding: 12px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text);
+    }
+    .style-btn:hover { transform: translateY(-2px); border-color: #ffadd2; }
+    .style-btn.selected {
+      background: linear-gradient(135deg, #fff4e6, #fff0f6);
+      border-color: #ff922b;
+      box-shadow: 0 0 0 4px rgba(255, 146, 43, 0.2);
+      color: #d9480f;
+    }
+    .style-btn .style-icon { font-size: 1.7rem; }
+    .style-btn .style-name { font-size: 0.98rem; font-weight: 800; }
+    .style-btn .style-desc { font-size: 0.76rem; color: #7c5c94; font-weight: 600; }
+
     .category-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -166,7 +206,6 @@
       color: var(--secondary);
     }
 
-    /* 78 張牌舞台 */
     .deck-viewport {
       width: 100%;
       height: 250px;
@@ -497,10 +536,26 @@
     <!-- ==================== 第一版：主頁 ==================== -->
     <section id="screen1" class="screen active">
       <div class="hero-card">
-        <div style="font-size: 3rem;">🌸✨🔮✨🌸</div>
+        <div style="font-size: 2.8rem;">🌸✨🔮✨🌸</div>
         <h1 class="hero-title">2027 專屬塔羅占卜</h1>
-        <p class="hero-sub">今日日期：2026 年 12 月 24 日<br/>請選擇你想預測的 2027 年運勢範疇：</p>
+        <p class="hero-sub">今日日期：2026 年 12 月 24 日<br/>請選擇塔羅牌畫風與想預測的 2027 年運勢範疇：</p>
 
+        <!-- 新增：塔羅牌畫風選擇 -->
+        <p class="section-label">🎨 1. 選擇塔羅牌畫風</p>
+        <div class="style-grid" id="styleGrid">
+          <button class="style-btn selected" data-style="default">
+            <span class="style-icon">🎀</span>
+            <span class="style-name">預設</span>
+            <span class="style-desc">經典星願 Q 版</span>
+          </button>
+          <button class="style-btn" data-style="hamster">
+            <span class="style-icon">🐹</span>
+            <span class="style-name">附圖 Q 版畫風</span>
+            <span class="style-desc">倉鼠斗篷 78 張換裝</span>
+          </button>
+        </div>
+
+        <p class="section-label">🔮 2. 選擇占卜主題</p>
         <div class="category-grid" id="categoryGrid">
           <button class="cat-btn" data-cat="事業"><span class="emoji">💼</span>事業</button>
           <button class="cat-btn" data-cat="感情"><span class="emoji">💖</span>感情</button>
@@ -648,7 +703,9 @@
         accent: m[4],
         upMeaning: m[5],
         revMeaning: m[6],
-        arcana: "major"
+        arcana: "major",
+        majorIndex: idx,
+        rankIndex: null
       });
     });
     SUITS.forEach(s => {
@@ -662,15 +719,17 @@
           accent: s.accent,
           upMeaning: `${s.domain}呈現「${r[2]}」`,
           revMeaning: `${s.domain}提醒「${r[3]}」`,
-          arcana: s.key
+          arcana: s.key,
+          majorIndex: null,
+          rankIndex: idx
         });
       });
     });
 
     // ==========================================
-    // 2. 日式動漫可愛 Q 版 SVG 牌面生成器
+    // 2A. 預設畫風：經典星願 Q 版 SVG 生成器
     // ==========================================
-    function generateChibiCardSVG(card) {
+    function generateDefaultChibiSVG(card) {
       const hairColors = ["#5c4b7d", "#ff87ab", "#4dabf7", "#ffa94d", "#63e6be", "#b197fc"];
       const hash = card.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
       const hair = hairColors[hash % hairColors.length];
@@ -685,42 +744,248 @@
           <rect x="0" y="0" width="150" height="230" fill="url(#bg_${card.id})" />
           <rect x="6" y="6" width="138" height="218" rx="10" fill="none" stroke="${card.accent}" stroke-width="2" stroke-dasharray="4 3" opacity="0.65" />
 
-          <!-- 閃亮動漫星星 -->
           <text x="16" y="28" font-size="14">✨</text>
           <text x="120" y="30" font-size="12">🌸</text>
           <circle cx="75" cy="92" r="46" fill="#ffffff" opacity="0.72" />
 
-          <!-- Q版角色頭髮後層 -->
           <ellipse cx="75" cy="84" rx="34" ry="32" fill="${hair}" />
-          <!-- Q版小身體 -->
           <path d="M52 135 Q75 118 98 135 L103 162 Q75 170 47 162 Z" fill="${card.accent}" opacity="0.9" />
           <circle cx="75" cy="144" r="6" fill="#fff3bf" />
 
-          <!-- Q版圓圓臉蛋 -->
           <ellipse cx="75" cy="92" rx="28" ry="25" fill="#fff0e5" />
-          <!-- 劉海 -->
           <path d="M46 86 Q56 62 75 64 Q94 62 104 86 Q95 75 84 82 Q75 72 66 82 Q55 75 46 86 Z" fill="${hair}" />
-          <!-- 可愛大眼睛 (動漫高光) -->
           <ellipse cx="63" cy="95" rx="5.2" ry="6.2" fill="#3b2d4a" />
           <ellipse cx="87" cy="95" rx="5.2" ry="6.2" fill="#3b2d4a" />
           <circle cx="61.5" cy="93" r="2" fill="#ffffff" />
           <circle cx="85.5" cy="93" r="2" fill="#ffffff" />
           <circle cx="64.5" cy="98" r="1" fill="#ffffff" />
           <circle cx="88.5" cy="98" r="1" fill="#ffffff" />
-          <!-- 粉嫩腮紅與微笑 -->
           <ellipse cx="55" cy="102" rx="5" ry="2.8" fill="#ff87ab" opacity="0.55" />
           <ellipse cx="95" cy="102" rx="5" ry="2.8" fill="#ff87ab" opacity="0.55" />
           <path d="M70 103 Q75 108 80 103" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" />
 
-          <!-- 頭頂飾品 / 主題圖示 -->
           <text x="75" y="54" text-anchor="middle" font-size="24">${card.icon}</text>
 
-          <!-- 底部牌名牌框 -->
           <rect x="14" y="176" width="122" height="40" rx="10" fill="#ffffff" stroke="${card.accent}" stroke-width="1.8" />
           <text x="75" y="194" text-anchor="middle" font-size="13" font-weight="800" fill="#3b2d4a">${card.nameZh}</text>
           <text x="75" y="209" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7c5c94">${card.nameEn}</text>
         </svg>
       `;
+    }
+
+    // ==========================================
+    // 2B. 新畫風：附圖「倉鼠斗篷 Q 版」78 張全換裝 SVG 生成器
+    // ==========================================
+    function generateHamsterChibiSVG(card) {
+      const uid = `hm_${card.id}`;
+      const isKing = card.id === "M4" || card.rankIndex === 13;        // 皇帝 / 四花色國王
+      const isQueen = card.id === "M3" || card.rankIndex === 12;       // 皇后 / 四花色皇后
+      const isKnight = card.id === "M7" || card.rankIndex === 11;      // 戰車 / 四花色騎士
+      const isPage = card.id === "M0" || card.rankIndex === 10;        // 愚者 / 四花色侍者
+      const isMystic = ["M1","M2","M5","M9","M17","M18"].includes(card.id);
+      const isDevil = card.id === "M15";
+      const isDeath = card.id === "M13";
+      const isLovers = card.id === "M6";
+      const isSun = card.id === "M19";
+      const isWorld = card.id === "M21";
+
+      // 招牌橘色倉鼠斗篷為靈魂，國王／死神／惡魔等特別牌加入專屬皇家或主題色調
+      const cloakColor = isKing ? "#d9480f" : (isDeath ? "#5f3dc4" : (isDevil ? "#c92a2a" : "#e87a3e"));
+      const shirtColor = isKing ? "#c92a2a" : (isQueen ? "#fff0f6" : (isKnight ? "#e9ecef" : "#ffffff"));
+      const trimColor = isKing ? "#ffd43b" : (isQueen ? "#ff6b9d" : card.accent);
+
+      // 頭頂飾品（國王皇冠 / 皇后后冠 / 騎士羽盔 / 侍者羽帽 / 附圖經典迷你小倉鼠）
+      let headgear = "";
+      if (isKing) {
+        headgear = `
+          <path d="M52 35 L56 15 L67 26 L75 11 L83 26 L94 15 L98 35 Z" fill="#ffd43b" stroke="#8a4b08" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="75" cy="25" r="3.4" fill="#e03131"/>
+          <circle cx="62" cy="29" r="2.3" fill="#228be6"/>
+          <circle cx="88" cy="29" r="2.3" fill="#2f9e44"/>
+        `;
+      } else if (isQueen) {
+        headgear = `
+          <path d="M55 35 Q64 18 75 14 Q86 18 95 35 Z" fill="#ffe066" stroke="#b06000" stroke-width="2"/>
+          <circle cx="75" cy="23" r="3.4" fill="#ff6b9d"/>
+          <circle cx="63" cy="29" r="2.2" fill="#ffffff"/>
+          <circle cx="87" cy="29" r="2.2" fill="#ffffff"/>
+        `;
+      } else if (isKnight) {
+        headgear = `
+          <path d="M74 14 Q98 4 104 23 Q89 21 76 29 Z" fill="${card.accent}" stroke="#3b2d4a" stroke-width="1.6"/>
+          <rect x="63" y="24" width="24" height="11" rx="5" fill="#ced4da" stroke="#495057" stroke-width="1.8"/>
+        `;
+      } else if (isPage) {
+        headgear = `
+          <path d="M54 33 Q75 15 96 33 Z" fill="${card.accent}" stroke="#3b2d4a" stroke-width="1.8"/>
+          <path d="M88 25 Q103 13 107 23 Q97 27 88 27 Z" fill="#ffd43b" stroke="#8a4b08" stroke-width="1.4"/>
+        `;
+      } else if (isDevil) {
+        headgear = `
+          <path d="M55 35 L47 16 L64 29 Z" fill="#3b2d4a"/>
+          <path d="M95 35 L103 16 L86 29 Z" fill="#3b2d4a"/>
+        `;
+      } else if (isMystic) {
+        headgear = `
+          <ellipse cx="75" cy="21" rx="19" ry="5" fill="none" stroke="#ffd43b" stroke-width="2.6"/>
+          <text x="75" y="21" text-anchor="middle" font-size="14">${card.icon}</text>
+        `;
+      } else {
+        // 附圖經典：頭頂趴著一隻圓滾滾迷你小倉鼠
+        headgear = `
+          <ellipse cx="75" cy="23" rx="15" ry="10.5" fill="#d97236" stroke="#5c2b0e" stroke-width="1.9"/>
+          <ellipse cx="81" cy="18" rx="3.5" ry="1.8" fill="#ffffff" opacity="0.55" transform="rotate(-15 81 18)"/>
+          <circle cx="64" cy="17" r="3.6" fill="#d97236" stroke="#5c2b0e" stroke-width="1.5"/>
+          <circle cx="86" cy="17" r="3.6" fill="#d97236" stroke="#5c2b0e" stroke-width="1.5"/>
+          <circle cx="71.5" cy="22" r="1.2" fill="#3b2d4a"/>
+          <circle cx="78.5" cy="22" r="1.2" fill="#3b2d4a"/>
+          <ellipse cx="75" cy="25.5" rx="2.8" ry="1.9" fill="#fff0e5"/>
+        `;
+      }
+
+      // 專屬服裝細節（國王白毛皇家披風＋腰帶 / 皇后蕾絲禮服 / 騎士胸甲 / 附圖經典斗篷結）
+      let outfitDetail = "";
+      if (isKing) {
+        outfitDetail = `
+          <path d="M47 117 Q75 131 103 117 L107 129 Q75 142 43 129 Z" fill="#ffffff" stroke="#8a4b08" stroke-width="1.8"/>
+          <circle cx="55" cy="127" r="2.1" fill="#3b2d4a"/><circle cx="75" cy="133" r="2.1" fill="#3b2d4a"/><circle cx="95" cy="127" r="2.1" fill="#3b2d4a"/>
+          <rect x="48" y="145" width="54" height="8" rx="2" fill="#ffd43b" stroke="#8a4b08" stroke-width="1.5"/>
+          <rect x="70" y="143" width="10" height="11" rx="2" fill="#fff3bf" stroke="#8a4b08" stroke-width="1.4"/>
+        `;
+      } else if (isQueen) {
+        outfitDetail = `
+          <path d="M51 119 Q63 130 75 121 Q87 130 99 119" fill="none" stroke="#ff6b9d" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="75" cy="133" r="6.5" fill="#ff6b9d" stroke="#ffd43b" stroke-width="1.8"/>
+          <circle cx="75" cy="133" r="2.3" fill="#ffffff"/>
+        `;
+      } else if (isKnight) {
+        outfitDetail = `
+          <path d="M53 121 L97 121 L93 149 L75 157 L57 149 Z" fill="#dee2e6" stroke="#495057" stroke-width="1.9"/>
+          <path d="M75 124 L75 153 M61 135 L89 135" stroke="${card.accent}" stroke-width="2.6"/>
+        `;
+      } else {
+        outfitDetail = `
+          <path d="M55 117 Q75 129 95 117" fill="none" stroke="#5c2b0e" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="75" cy="124" r="5.2" fill="${cloakColor}" stroke="#5c2b0e" stroke-width="1.8"/>
+          <circle cx="75" cy="144" r="9.5" fill="${card.bg}" stroke="${trimColor}" stroke-width="1.7"/>
+          <text x="75" y="148" text-anchor="middle" font-size="11.5">${card.icon}</text>
+        `;
+      }
+
+      // 高舉的手拿著對應牌面道具
+      const handProp = isKing ? "👑" : (isQueen ? "💐" : card.icon);
+
+      // 小阿爾克那 1-10 顯示數字徽章
+      const cornerBadge = card.rankIndex !== null && card.rankIndex < 10
+        ? `<circle cx="24" cy="24" r="11" fill="#ffffff" stroke="${card.accent}" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="${card.accent}">${card.rankIndex + 1}</text>`
+        : `<text x="16" y="28" font-size="14">✨</text>`;
+
+      // 表情（預設為附圖經典元氣大張口笑臉）
+      const mouthSVG = isLovers
+        ? `<path d="M67 101 Q75 110 83 101 Q75 104 67 101 Z" fill="#ff6b9d" stroke="#5c2b0e" stroke-width="1.6"/>`
+        : `<path d="M62 98 Q75 95 88 98 Q88 114 75 114 Q62 114 62 98 Z" fill="#d66b78" stroke="#5c2b0e" stroke-width="1.9"/>
+           <path d="M66 106 Q75 102 84 106 Q75 113 66 106 Z" fill="#ff9eb5"/>`;
+
+      return `
+        <svg viewBox="0 0 150 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="dots_${uid}" width="14" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="7" cy="7" r="2.7" fill="#ff922b" opacity="0.26"/>
+            </pattern>
+            <linearGradient id="hbg_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${isSun ? '#ffe066' : '#fff3bf'}"/>
+              <stop offset="55%" stop-color="${card.bg}"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 附圖元氣黃白波點動漫背景 -->
+          <rect x="0" y="0" width="150" height="230" fill="url(#hbg_${uid})"/>
+          <rect x="0" y="0" width="150" height="230" fill="url(#dots_${uid})"/>
+          <rect x="5" y="5" width="140" height="220" rx="11" fill="none" stroke="${trimColor}" stroke-width="3"/>
+
+          ${cornerBadge}
+          <text x="122" y="28" font-size="13">${isWorld ? "🌈" : "🌟"}</text>
+
+          <!-- 招牌倉鼠斗篷外層 -->
+          <path d="M33 86 C31 41, 52 29, 75 29 C98 29, 119 41, 117 86 L125 166 Q75 174 25 166 Z"
+                fill="${cloakColor}" stroke="#5c2b0e" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- 斗篷頂部光澤高光（還原附圖質感） -->
+          <ellipse cx="56" cy="45" rx="6" ry="3" fill="#ffffff" opacity="0.45" transform="rotate(-20 56 45)"/>
+          <!-- 倉鼠圓耳朵 -->
+          <circle cx="42" cy="43" r="9.5" fill="${cloakColor}" stroke="#5c2b0e" stroke-width="2.2"/>
+          <circle cx="42" cy="43" r="4.5" fill="#ffd8a8"/>
+          <circle cx="108" cy="43" r="9.5" fill="${cloakColor}" stroke="#5c2b0e" stroke-width="2.2"/>
+          <circle cx="108" cy="43" r="4.5" fill="#ffd8a8"/>
+          <!-- 斗篷正中央迷你倉鼠小表情 -->
+          <ellipse cx="75" cy="40" rx="4.5" ry="3.2" fill="#fff0e5"/>
+          <circle cx="73.5" cy="39" r="0.9" fill="#5c2b0e"/>
+          <circle cx="76.5" cy="39" r="0.9" fill="#5c2b0e"/>
+
+          <!-- 專屬頭飾／頭頂小倉鼠 -->
+          ${headgear}
+
+          <!-- 蜜桃金長直內層頭髮 -->
+          <path d="M40 94 L35 162 L115 162 L110 94 Z" fill="#f7c896" stroke="#8a5a36" stroke-width="1.4"/>
+
+          <!-- Q版小身體＋專屬服裝 -->
+          <path d="M50 118 L100 118 L109 164 Q75 171 41 164 Z" fill="${shirtColor}" stroke="#5c2b0e" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- 附圖粉紅小短褲 -->
+          <rect x="52" y="162" width="14" height="10" rx="3" fill="#ff6b9d" stroke="#5c2b0e" stroke-width="1.6"/>
+          <rect x="84" y="162" width="14" height="10" rx="3" fill="#ff6b9d" stroke="#5c2b0e" stroke-width="1.6"/>
+
+          <!-- 附圖經典姿勢：左手貼胸、右手高舉拿牌面道具 -->
+          <path d="M52 126 Q64 132 72 126" fill="none" stroke="${shirtColor}" stroke-width="9" stroke-linecap="round"/>
+          <path d="M52 126 Q64 132 72 126" fill="none" stroke="#5c2b0e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M97 124 L120 88" stroke="${shirtColor}" stroke-width="10" stroke-linecap="round"/>
+          <path d="M97 124 L120 88" stroke="#5c2b0e" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="122" cy="84" r="5" fill="#fff0e5" stroke="#5c2b0e" stroke-width="1.6"/>
+          <text x="124" y="75" text-anchor="middle" font-size="18">${handProp}</text>
+
+          <!-- 專屬服裝細節 -->
+          ${outfitDetail}
+
+          <!-- 圓潤可愛臉蛋 -->
+          <ellipse cx="75" cy="86" rx="32" ry="29" fill="#fff2e6" stroke="#5c2b0e" stroke-width="2"/>
+
+          <!-- 招牌蜜桃金劉海 -->
+          <path d="M42 84 C42 56, 56 48, 75 48 C94 48, 108 56, 108 84
+                   L101 70 L95 82 L88 67 L79 84 L73 66 L64 83 L56 68 L48 82 Z"
+                fill="#f7c896" stroke="#8a5a36" stroke-width="1.6" stroke-linejoin="round"/>
+
+          <!-- 附圖招牌元氣粗眉 -->
+          <path d="M50 74 L67 78" stroke="#3b2d4a" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M100 74 L83 78" stroke="#3b2d4a" stroke-width="3.4" stroke-linecap="round"/>
+
+          <!-- 超大閃亮棕色雙眼 -->
+          <ellipse cx="59" cy="87" rx="8.4" ry="8.9" fill="#4a2511"/>
+          <ellipse cx="91" cy="87" rx="8.4" ry="8.9" fill="#4a2511"/>
+          <circle cx="59" cy="89" r="4.9" fill="#8d491c"/>
+          <circle cx="91" cy="89" r="4.9" fill="#8d491c"/>
+          <circle cx="56" cy="83.5" r="3.2" fill="#ffffff"/>
+          <circle cx="88" cy="83.5" r="3.2" fill="#ffffff"/>
+          <circle cx="62" cy="91" r="1.4" fill="#ffffff"/>
+          <circle cx="94" cy="91" r="1.4" fill="#ffffff"/>
+
+          <!-- 粉嫩橢圓腮紅 -->
+          <ellipse cx="49" cy="96" rx="6.8" ry="3.8" fill="#ff87ab" opacity="0.65"/>
+          <ellipse cx="101" cy="96" rx="6.8" ry="3.8" fill="#ff87ab" opacity="0.65"/>
+
+          <!-- 元氣大笑嘴巴 -->
+          ${mouthSVG}
+
+          <!-- 底部動漫牌名框 -->
+          <rect x="12" y="177" width="126" height="40" rx="10" fill="#ffffff" stroke="${trimColor}" stroke-width="2.2"/>
+          <text x="75" y="195" text-anchor="middle" font-size="13" font-weight="900" fill="#3b2d4a">${card.nameZh}</text>
+          <text x="75" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#d9480f">${card.nameEn}</text>
+        </svg>
+      `;
+    }
+
+    function generateCardSVG(card) {
+      return selectedArtStyle === "hamster"
+        ? generateHamsterChibiSVG(card)
+        : generateDefaultChibiSVG(card);
     }
 
     function createPokerBackHTML() {
@@ -738,10 +1003,11 @@
     // ==========================================
     // 3. 應用程式狀態管理
     // ==========================================
+    let selectedArtStyle = "default"; // "default" | "hamster"
     let selectedCategory = null;
     let currentDeck = [];
     let lastDeckSignature = "";
-    let chosenCards = []; // 最多 3 張：{ ...card, userFlippedCount: 0 }
+    let chosenCards = [];
     let isShuffling = false;
 
     const screens = {
@@ -757,8 +1023,16 @@
     }
 
     // ==========================================
-    // 第一版互動
+    // 第一版互動（畫風選擇 + 主題選擇）
     // ==========================================
+    document.querySelectorAll(".style-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".style-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedArtStyle = btn.dataset.style;
+      });
+    });
+
     document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("selected"));
@@ -827,7 +1101,6 @@
       const vw = viewport.clientWidth || 340;
       const cardEls = [];
 
-      // 建立 78 張牌並先放到中央
       currentDeck.forEach((card, idx) => {
         const el = document.createElement("div");
         el.className = "deck-card";
@@ -844,7 +1117,7 @@
       // 階段一：散開動畫
       requestAnimationFrame(() => {
         setTimeout(() => {
-          cardEls.forEach((el, idx) => {
+          cardEls.forEach(el => {
             const randX = Math.random() * Math.max(vw - 120, 180);
             const randY = 8 + Math.random() * 58;
             const randRot = (Math.random() * 360 - 180).toFixed(1);
@@ -855,7 +1128,7 @@
         }, 60);
       });
 
-      // 階段二：Poker 般整齊排列（橫向扇形長陣，方便手指左右滑動挑選）
+      // 階段二：Poker 般整齊排列
       setTimeout(() => {
         status.textContent = "🃏 正在排列成 Poker 牌陣...";
         const spacing = 26;
@@ -864,7 +1137,6 @@
 
         cardEls.forEach((el, idx) => {
           const leftPos = 24 + idx * spacing;
-          // 微微的撲克弧度感
           const archOffset = Math.sin((idx / 77) * Math.PI) * -14;
           const baseRot = currentDeck[idx].isReversed ? 180 : 0;
           el.style.left = `${leftPos}px`;
@@ -936,7 +1208,8 @@
 
     async function runRevealAndAnalyze() {
       const positions = ["第一張：2027 基礎能量", "第二張：關鍵轉折與挑戰", "第三張：2027 最終展望"];
-      document.getElementById("resultTitle").textContent = `✨ 2027 年【${selectedCategory}】塔羅占卜結果 ✨`;
+      const styleLabel = selectedArtStyle === "hamster" ? "附圖 Q 版畫風" : "預設畫風";
+      document.getElementById("resultTitle").textContent = `✨ 2027 年【${selectedCategory}】塔羅占卜結果（${styleLabel}）✨`;
 
       const revealRow = document.getElementById("revealRow");
       revealRow.innerHTML = "";
@@ -951,7 +1224,7 @@
               <div class="flip-face back">${createPokerBackHTML()}</div>
               <div class="flip-face front">
                 <div class="card-art-wrap ${card.isReversed ? "reversed" : ""}">
-                  ${generateChibiCardSVG(card)}
+                  ${generateCardSVG(card)}
                 </div>
               </div>
             </div>
@@ -971,7 +1244,6 @@
       dialogue.textContent = "🔮 正在逐一揭開你的三張命運之牌...";
       modeTag.textContent = "開牌中...";
 
-      // 三張牌逐一打開
       for (let i = 0; i < 3; i++) {
         await new Promise(r => setTimeout(r, 650));
         document.getElementById(`flipCard${i}`).classList.add("is-open");
@@ -1006,7 +1278,6 @@ ${cardSummary}
 2. 【三張牌逐張解讀】（結合 2027 年的${category}情境與正逆位含義）
 3. 【2027 年開運行動建議】（給出 2-3 個具體可執行的建議）`;
 
-      // 方式 A：呼叫 Gemini Enterprise / Vertex AI 自建後端 Proxy
       if (proxyUrl) {
         try {
           modeTag.textContent = "已連線：Gemini Enterprise Proxy";
@@ -1024,7 +1295,6 @@ ${cardSummary}
         }
       }
 
-      // 方式 B：直接呼叫 Gemini API
       if (apiKey) {
         try {
           modeTag.textContent = "已連線：Gemini API";
@@ -1047,7 +1317,6 @@ ${cardSummary}
         }
       }
 
-      // 方式 C：未設定 API 時的內建 2027 智慧解牌
       modeTag.textContent = "展示模式（可於右上角綁定 Gemini API）";
       return buildLocalFallbackReading(category, cards, "");
     }
