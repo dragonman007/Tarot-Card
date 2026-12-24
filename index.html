@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>✨ 星願 Q 版塔羅占卜 2027 ✨</title>
+  <title>✨ 星願 Q 版塔羅占卜 ✨</title>
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 50%, #e0f2fe 100%);
@@ -44,31 +44,21 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 頂部列與 API 設定 */
+    /* 頂部列 */
     .top-bar {
       width: 100%;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       margin-bottom: 12px;
     }
     .brand {
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--secondary);
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-    .icon-btn {
-      background: rgba(255,255,255,0.85);
-      border: 2px solid #e9d8fd;
-      color: var(--secondary);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     /* 按鈕樣式 */
@@ -109,7 +99,7 @@
       max-width: 560px;
       text-align: center;
       box-shadow: 0 12px 32px rgba(132, 94, 247, 0.12);
-      margin-top: 12px;
+      margin-top: 8px;
     }
     .hero-title {
       font-size: 1.8rem;
@@ -132,7 +122,7 @@
       padding-left: 4px;
     }
 
-    /* 新增：塔羅牌畫風選擇器 */
+    /* 塔羅牌畫風選擇器 */
     .style-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -154,7 +144,7 @@
     }
     .style-btn:hover { transform: translateY(-2px); border-color: #ffadd2; }
     .style-btn.selected {
-      background: linear-gradient(135deg, #fff4e6, #fff0f6);
+      background: linear-gradient(135deg, #fff9db, #fff0f6);
       border-color: #ff922b;
       box-shadow: 0 0 0 4px rgba(255, 146, 43, 0.2);
       color: #d9480f;
@@ -477,7 +467,7 @@
       font-weight: 800;
       font-size: 0.9rem;
     }
-    .api-mode-tag {
+    .reading-status-tag {
       font-size: 0.78rem;
       color: #7c5c94;
       background: #f3e8ff;
@@ -492,45 +482,12 @@
       color: #3b2d4a;
       min-height: 120px;
     }
-
-    /* API 設定彈窗 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 25, 70, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: 22px;
-      padding: 22px;
-      width: 100%;
-      max-width: 460px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
-    }
-    .modal-card h3 { margin: 0 0 10px; color: var(--secondary); }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 2px solid #e9d8fd;
-      border-radius: 12px;
-      font-size: 0.9rem;
-    }
-    .modal-note { font-size: 0.8rem; color: #6b5b7b; line-height: 1.5; margin-bottom: 14px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
       <div class="brand">🔮 星願 Q 版塔羅 2027</div>
-      <button class="icon-btn" id="openSettingsBtn">⚙️ Gemini API 設定</button>
     </div>
 
     <!-- ==================== 第一版：主頁 ==================== -->
@@ -540,7 +497,6 @@
         <h1 class="hero-title">2027 專屬塔羅占卜</h1>
         <p class="hero-sub">今日日期：2026 年 12 月 24 日<br/>請選擇塔羅牌畫風與想預測的 2027 年運勢範疇：</p>
 
-        <!-- 新增：塔羅牌畫風選擇 -->
         <p class="section-label">🎨 1. 選擇塔羅牌畫風</p>
         <div class="style-grid" id="styleGrid">
           <button class="style-btn selected" data-style="default">
@@ -548,10 +504,10 @@
             <span class="style-name">預設</span>
             <span class="style-desc">經典星願 Q 版</span>
           </button>
-          <button class="style-btn" data-style="hamster">
-            <span class="style-icon">🐹</span>
-            <span class="style-name">附圖 Q 版畫風</span>
-            <span class="style-desc">倉鼠斗篷 78 張換裝</span>
+          <button class="style-btn" data-style="chiikawa">
+            <span class="style-icon">🐰</span>
+            <span class="style-name">吉伊卡哇塔羅牌</span>
+            <span class="style-desc">全角色 78 張專屬換裝</span>
           </button>
         </div>
 
@@ -599,7 +555,7 @@
       </div>
     </section>
 
-    <!-- ==================== 第三版：公佈結果與 AI 解牌 ==================== -->
+    <!-- ==================== 第三版：公佈結果與解牌 ==================== -->
     <section id="screen3" class="screen">
       <div class="status-pill" id="resultTitle">2027 年運勢占卜結果</div>
 
@@ -608,7 +564,7 @@
       <div class="dialogue-box">
         <div class="dialogue-header">
           <span class="speaker-tag">🌙 Q 版星願占卜師</span>
-          <span class="api-mode-tag" id="apiModeTag">等待連線...</span>
+          <span class="reading-status-tag" id="readingStatusTag">開牌中...</span>
         </div>
         <div class="dialogue-content" id="dialogueContent">正在開啟塔羅牌...</div>
       </div>
@@ -617,55 +573,33 @@
     </section>
   </div>
 
-  <!-- Gemini Enterprise / Gemini API 設定彈窗 -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-card">
-      <h3>⚙️ Gemini Enterprise / API 設定</h3>
-      <p class="modal-note">
-        可填入你的 <b>後端 Proxy URL</b>（建議用於連接 Vertex AI / Gemini Enterprise），或直接填入 <b>Gemini API Key</b> 作即時測試。若留空，系統將自動使用內建的 2027 年智慧解牌引擎。
-      </p>
-      <div class="field">
-        <label>Gemini Enterprise / Vertex AI 後端 Proxy URL（選填）</label>
-        <input type="text" id="proxyUrlInput" placeholder="https://your-backend.vercel.app/api/tarot" />
-      </div>
-      <div class="field">
-        <label>Gemini API Key（選填，直接呼叫 Gemini 2.5 Flash）</label>
-        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
-      </div>
-      <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button class="btn btn-secondary" style="padding:10px 18px;font-size:0.9rem;" id="closeSettingsBtn">取消</button>
-        <button class="btn btn-primary" style="padding:10px 18px;font-size:0.9rem;" id="saveSettingsBtn">儲存設定</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     // ==========================================
     // 1. 建立完整 78 張塔羅牌資料庫
     // ==========================================
     const MAJOR_ARCANA = [
-      ["0 愚者", "The Fool", "🎒", "#fff3bf", "#ff8787", "全新冒險、純真直覺、勇敢跨出第一步", "衝動行事、準備不足、忽略潛在風險"],
-      ["I 魔術師", "The Magician", "🪄", "#ffd8a8", "#845ef7", "資源齊備、創意爆發、將想法化為現實", "能量分散、缺乏自信、計劃尚未落地"],
-      ["II 女祭司", "The High Priestess", "🌙", "#d0ebff", "#5c7cfa", "直覺敏銳、沉著觀察、內在智慧覺醒", "過度壓抑、資訊未明、忽略內心聲音"],
-      ["III 皇后", "The Empress", "👑", "#ffdeeb", "#f06595", "豐盛收成、溫柔滋養、魅力與創造力提升", "過度付出、進展放緩、需要多照顧自己"],
-      ["IV 皇帝", "The Emperor", "🛡️", "#ffe3e3", "#e03131", "穩定架構、領導掌控、建立長遠秩序", "過於固執、壓力偏大、需要保持彈性"],
-      ["V 教皇", "The Hierophant", "📜", "#f3d9fa", "#9c36b5", "貴人指導、正統學習、遵循可靠制度", "打破常規、想走自己的路、質疑舊有框架"],
-      ["VI 戀人", "The Lovers", "💘", "#ffdeeb", "#ff6b9d", "真誠契合、重要選擇、和諧合作關係", "猶豫不決、價值觀磨合、需釐清真心"],
-      ["VII 戰車", "The Chariot", "🏎️", "#d0ebff", "#1c7ed6", "全力衝刺、克服障礙、目標明確取勝", "方向未定、急於求成、先穩住節奏再出發"],
-      ["VIII 力量", "Strength", "🦁", "#fff3bf", "#f59f00", "以柔克剛、內心堅韌、展現耐心與勇氣", "自我懷疑、情緒疲憊、記得給自己喘息空間"],
-      ["IX 隱者", "The Hermit", "🏮", "#e9ecef", "#5f3dc4", "深度思考、沉澱累積、找到專屬人生答案", "過度孤立、逃避交流、適時向他人求助"],
-      ["X 命運之輪", "Wheel of Fortune", "🎡", "#e5dbff", "#7950f2", "幸運轉折、順勢而起、意想不到的好機會", "暫時起伏、抗拒改變、順應週期靜待時機"],
-      ["XI 正義", "Justice", "⚖️", "#d3f9d8", "#2b8a3e", "公平回報、理性決策、努力終見對等成果", "標準失衡、逃避責任、需客觀檢視細節"],
-      ["XII 倒吊人", "The Hanged Man", "🙃", "#c5f6fa", "#0c8599", "換位思考、以退為進、醞釀關鍵突破", "原地停滯、無謂犧牲、該果斷放下執念"],
-      ["XIII 死神", "Death", "🦋", "#e5dbff", "#6741d9", "告別舊階段、華麗蛻變、迎向嶄新開始", "害怕改變、依戀過去、拖慢了重生腳步"],
-      ["XIV 節制", "Temperance", "🫖", "#d3f9d8", "#12b886", "完美平衡、耐心融合、步調溫和且穩健", "生活失衡、過猶不及、重新調整優先順序"],
-      ["XV 惡魔", "The Devil", "😈", "#ffc9c9", "#c92a2a", "強烈野心、誘惑考驗、看清執念所在", "掙脫束縛、覺醒斷捨離、重奪主導權"],
-      ["XVI 高塔", "The Tower", "⚡", "#ffe8cc", "#d9480f", "震撼突破、打破假象、重建更穩固基礎", "延遲變革、內部震盪、提早預防小問題"],
-      ["XVII 星星", "The Star", "⭐", "#d0ebff", "#339af0", "希望綻放、靈感湧現、夢想逐步照進現實", "信心動搖、期待落差、重新點燃初心"],
-      ["XVIII 月亮", "The Moon", "🌕", "#e5dbff", "#7048e8", "想像力豐富、探索潛意識、在迷霧中前行", "迷霧散去、真相浮現、放下無謂焦慮"],
-      ["XIX 太陽", "The Sun", "☀️", "#fff3bf", "#f08c00", "光明喜悅、全面成功、活力與好運滿載", "短暫陰霾、過度樂觀、保持謙遜更長久"],
-      ["XX 審判", "Judgement", "🎺", "#ffdeeb", "#d6336c", "關鍵召喚、階段總結、迎來升級與肯定", "猶豫自責、錯過訊號、勇敢接受新挑戰"],
-      ["XXI 世界", "The World", "🌍", "#d3f9d8", "#099268", "圓滿達成、格局擴展、完美收官再啟新章", "差最後一步、收尾未完、補足細節即成功"]
+      ["0", "愚者", "The Fool", "🎒", "#fff3bf", "#ff8787", "全新冒險、純真直覺、勇敢跨出第一步", "衝動行事、準備不足、忽略潛在風險"],
+      ["I", "魔術師", "The Magician", "🪄", "#ffd8a8", "#845ef7", "資源齊備、創意爆發、將想法化為現實", "能量分散、缺乏自信、計劃尚未落地"],
+      ["II", "女祭司", "The High Priestess", "🌙", "#d0ebff", "#5c7cfa", "直覺敏銳、沉著觀察、內在智慧覺醒", "過度壓抑、資訊未明、忽略內心聲音"],
+      ["III", "皇后", "The Empress", "👑", "#ffdeeb", "#f06595", "豐盛收成、溫柔滋養、魅力與創造力提升", "過度付出、進展放緩、需要多照顧自己"],
+      ["IV", "皇帝", "The Emperor", "🛡️", "#ffe3e3", "#e03131", "穩定架構、領導掌控、建立長遠秩序", "過於固執、壓力偏大、需要保持彈性"],
+      ["V", "教皇", "The Hierophant", "📜", "#f3d9fa", "#9c36b5", "貴人指導、正統學習、遵循可靠制度", "打破常規、想走自己的路、質疑舊有框架"],
+      ["VI", "戀人", "The Lovers", "💘", "#ffdeeb", "#ff6b9d", "真誠契合、重要選擇、和諧合作關係", "猶豫不決、價值觀磨合、需釐清真心"],
+      ["VII", "戰車", "The Chariot", "🏎️", "#d0ebff", "#1c7ed6", "全力衝刺、克服障礙、目標明確取勝", "方向未定、急於求成、先穩住節奏再出發"],
+      ["VIII", "力量", "Strength", "🦁", "#fff3bf", "#f59f00", "以柔克剛、內心堅韌、展現耐心與勇氣", "自我懷疑、情緒疲憊、記得給自己喘息空間"],
+      ["IX", "隱者", "The Hermit", "🏮", "#e9ecef", "#5f3dc4", "深度思考、沉澱累積、找到專屬人生答案", "過度孤立、逃避交流、適時向他人求助"],
+      ["X", "命運之輪", "Wheel of Fortune", "🎡", "#e5dbff", "#7950f2", "幸運轉折、順勢而起、意想不到的好機會", "暫時起伏、抗拒改變、順應週期靜待時機"],
+      ["XI", "正義", "Justice", "⚖️", "#d3f9d8", "#2b8a3e", "公平回報、理性決策、努力終見對等成果", "標準失衡、逃避責任、需客觀檢視細節"],
+      ["XII", "倒吊人", "The Hanged Man", "🙃", "#c5f6fa", "#0c8599", "換位思考、以退為進、醞釀關鍵突破", "原地停滯、無謂犧牲、該果斷放下執念"],
+      ["XIII", "死神", "Death", "🦋", "#e5dbff", "#6741d9", "告別舊階段、華麗蛻變、迎向嶄新開始", "害怕改變、依戀過去、拖慢了重生腳步"],
+      ["XIV", "節制", "Temperance", "🫖", "#d3f9d8", "#12b886", "完美平衡、耐心融合、步調溫和且穩健", "生活失衡、過猶不及、重新調整優先順序"],
+      ["XV", "惡魔", "The Devil", "😈", "#ffc9c9", "#c92a2a", "強烈野心、誘惑考驗、看清執念所在", "掙脫束縛、覺醒斷捨離、重奪主導權"],
+      ["XVI", "高塔", "The Tower", "⚡", "#ffe8cc", "#d9480f", "震撼突破、打破假象、重建更穩固基礎", "延遲變革、內部震盪、提早預防小問題"],
+      ["XVII", "星星", "The Star", "⭐", "#d0ebff", "#339af0", "希望綻放、靈感湧現、夢想逐步照進現實", "信心動搖、期待落差、重新點燃初心"],
+      ["XVIII", "月亮", "The Moon", "🌕", "#e5dbff", "#7048e8", "想像力豐富、探索潛意識、在迷霧中前行", "迷霧散去、真相浮現、放下無謂焦慮"],
+      ["XIX", "太陽", "The Sun", "☀️", "#fff3bf", "#f08c00", "光明喜悅、全面成功、活力與好運滿載", "短暫陰霾、過度樂觀、保持謙遜更長久"],
+      ["XX", "審判", "Judgement", "🎺", "#ffdeeb", "#d6336c", "關鍵召喚、階段總結、迎來升級與肯定", "猶豫自責、錯過訊號、勇敢接受新挑戰"],
+      ["XXI", "世界", "The World", "🌍", "#d3f9d8", "#099268", "圓滿達成、格局擴展、完美收官再啟新章", "差最後一步、收尾未完、補足細節即成功"]
     ];
 
     const SUITS = [
@@ -676,33 +610,35 @@
     ];
 
     const RANKS = [
-      ["王牌", "Ace", "全新契機與強大起步能量", "起步延遲，需重新聚焦資源"],
-      ["二", "Two", "規劃藍圖與平衡選擇", "猶豫拉扯，需要果斷取捨"],
-      ["三", "Three", "初步成果與團隊協作", "進度分歧，需加強溝通配合"],
-      ["四", "Four", "穩固基礎與階段性安心", "過於保守，小心陷入舒適圈"],
-      ["五", "Five", "良性競爭與突破磨練", "避免無謂消耗，專注核心目標"],
-      ["六", "Six", "獲得肯定與順利推進", "別因小成鬆懈，注意外界評價"],
-      ["七", "Seven", "堅持立場與策略應對", "感到疲憊時，適時調整戰術"],
-      ["八", "Eight", "高速進展與專注精進", "節奏過急，留意細節遺漏"],
-      ["九", "Nine", "接近圓滿與厚實累積", "最後關頭保持耐心與防備"],
-      ["十", "Ten", "豐碩收穫與階段大成", "責任偏重，學會適度分擔壓力"],
-      ["侍者", "Page", "好奇學習與好消息降臨", "想法稚嫩，先打好基本功"],
-      ["騎士", "Knight", "積極出擊與快速行動", "行動略顯衝動，三思而後行"],
-      ["皇后", "Queen", "成熟魅力與溫柔掌控", "過度操心，先把重心放回自己"],
-      ["國王", "King", "專業權威與大局視野", "控制慾過強，多聽取各方意見"]
+      ["A", "王牌", "Ace", "全新契機與強大起步能量", "起步延遲，需重新聚焦資源"],
+      ["2", "二", "Two", "規劃藍圖與平衡選擇", "猶豫拉扯，需要果斷取捨"],
+      ["3", "三", "Three", "初步成果與團隊協作", "進度分歧，需加強溝通配合"],
+      ["4", "四", "Four", "穩固基礎與階段性安心", "過於保守，小心陷入舒適圈"],
+      ["5", "五", "Five", "良性競爭與突破磨練", "避免無謂消耗，專注核心目標"],
+      ["6", "六", "Six", "獲得肯定與順利推進", "別因小成鬆懈，注意外界評價"],
+      ["7", "七", "Seven", "堅持立場與策略應對", "感到疲憊時，適時調整戰術"],
+      ["8", "八", "Eight", "高速進展與專注精進", "節奏過急，留意細節遺漏"],
+      ["9", "九", "Nine", "接近圓滿與厚實累積", "最後關頭保持耐心與防備"],
+      ["10", "十", "Ten", "豐碩收穫與階段大成", "責任偏重，學會適度分擔壓力"],
+      ["P", "侍者", "Page", "好奇學習與好消息降臨", "想法稚嫩，先打好基本功"],
+      ["Kn", "騎士", "Knight", "積極出擊與快速行動", "行動略顯衝動，三思而後行"],
+      ["Q", "皇后", "Queen", "成熟魅力與溫柔掌控", "過度操心，先把重心放回自己"],
+      ["K", "國王", "King", "專業權威與大局視野", "控制慾過強，多聽取各方意見"]
     ];
 
     const ALL_78_CARDS = [];
     MAJOR_ARCANA.forEach((m, idx) => {
       ALL_78_CARDS.push({
         id: `M${idx}`,
-        nameZh: m[0],
-        nameEn: m[1],
-        icon: m[2],
-        bg: m[3],
-        accent: m[4],
-        upMeaning: m[5],
-        revMeaning: m[6],
+        numBadge: m[0],
+        shortTitle: m[1],
+        nameZh: `${m[0]} ${m[1]}`,
+        nameEn: m[2],
+        icon: m[3],
+        bg: m[4],
+        accent: m[5],
+        upMeaning: m[6],
+        revMeaning: m[7],
         arcana: "major",
         majorIndex: idx,
         rankIndex: null
@@ -712,13 +648,15 @@
       RANKS.forEach((r, idx) => {
         ALL_78_CARDS.push({
           id: `${s.key}_${idx + 1}`,
-          nameZh: `${s.zh}${r[0]}`,
-          nameEn: `${r[1]} of ${s.en}`,
+          numBadge: r[0],
+          shortTitle: `${s.zh}${r[1]}`,
+          nameZh: `${s.zh}${r[1]}`,
+          nameEn: `${r[2]} of ${s.en}`,
           icon: s.icon,
           bg: s.bg,
           accent: s.accent,
-          upMeaning: `${s.domain}呈現「${r[2]}」`,
-          revMeaning: `${s.domain}提醒「${r[3]}」`,
+          upMeaning: `${s.domain}呈現「${r[3]}」`,
+          revMeaning: `${s.domain}提醒「${r[4]}」`,
           arcana: s.key,
           majorIndex: null,
           rankIndex: idx
@@ -774,217 +712,249 @@
     }
 
     // ==========================================
-    // 2B. 新畫風：附圖「倉鼠斗篷 Q 版」78 張全換裝 SVG 生成器
+    // 2B. 新畫風：「吉伊卡哇塔羅牌」78 張全角色換裝 SVG 生成器
     // ==========================================
-    function generateHamsterChibiSVG(card) {
-      const uid = `hm_${card.id}`;
+    function generateChiikawaTarotSVG(card) {
+      const uid = `ck_${card.id}`;
       const isKing = card.id === "M4" || card.rankIndex === 13;        // 皇帝 / 四花色國王
       const isQueen = card.id === "M3" || card.rankIndex === 12;       // 皇后 / 四花色皇后
       const isKnight = card.id === "M7" || card.rankIndex === 11;      // 戰車 / 四花色騎士
       const isPage = card.id === "M0" || card.rankIndex === 10;        // 愚者 / 四花色侍者
-      const isMystic = ["M1","M2","M5","M9","M17","M18"].includes(card.id);
-      const isDevil = card.id === "M15";
-      const isDeath = card.id === "M13";
-      const isLovers = card.id === "M6";
-      const isSun = card.id === "M19";
-      const isWorld = card.id === "M21";
+      const isFool = card.id === "M0";
 
-      // 招牌橘色倉鼠斗篷為靈魂，國王／死神／惡魔等特別牌加入專屬皇家或主題色調
-      const cloakColor = isKing ? "#d9480f" : (isDeath ? "#5f3dc4" : (isDevil ? "#c92a2a" : "#e87a3e"));
-      const shirtColor = isKing ? "#c92a2a" : (isQueen ? "#fff0f6" : (isKnight ? "#e9ecef" : "#ffffff"));
-      const trimColor = isKing ? "#ffd43b" : (isQueen ? "#ff6b9d" : card.accent);
+      // 依牌面分配 6 位吉伊卡哇角色（0 愚者特別指定為附圖的烏薩奇 Usagi！）
+      const hash = card.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+      const cast = ["chiikawa", "hachiware", "usagi", "momonga", "kurimanju", "rakko"];
+      let charType = cast[hash % cast.length];
+      if (isFool) charType = "usagi";
+      else if (isKnight) charType = "rakko"; // 騎士／戰車由帥氣海獺師傅擔綱
+      else if (card.id === "M4") charType = "kurimanju"; // 皇帝由穩重栗子饅頭擔綱
+      else if (card.id === "M3") charType = "momonga";   // 皇后由可愛小桃擔綱
 
-      // 頭頂飾品（國王皇冠 / 皇后后冠 / 騎士羽盔 / 侍者羽帽 / 附圖經典迷你小倉鼠）
-      let headgear = "";
+      // 角色耳朵與身體配色
+      let bodyColor = "#ffffff";
+      let earsSVG = "";
+      let headMarkSVG = "";
+
+      if (charType === "usagi") {
+        bodyColor = "#fff6cf";
+        earsSVG = `
+          <ellipse cx="64" cy="96" rx="5.5" ry="18" fill="#fff6cf" stroke="#2b2118" stroke-width="2.3" transform="rotate(-8 64 96)"/>
+          <ellipse cx="64" cy="97" rx="2.5" ry="12" fill="#ffc2d1" transform="rotate(-8 64 97)"/>
+          <ellipse cx="82" cy="96" rx="5.5" ry="18" fill="#fff6cf" stroke="#2b2118" stroke-width="2.3" transform="rotate(10 82 96)"/>
+          <ellipse cx="82" cy="97" rx="2.5" ry="12" fill="#ffc2d1" transform="rotate(10 82 97)"/>
+        `;
+      } else if (charType === "hachiware") {
+        bodyColor = "#ffffff";
+        earsSVG = `
+          <path d="M51 118 L47 98 L65 110 Z" fill="#63a4ff" stroke="#2b2118" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M99 118 L103 98 L85 110 Z" fill="#63a4ff" stroke="#2b2118" stroke-width="2.3" stroke-linejoin="round"/>
+        `;
+        headMarkSVG = `<path d="M49 124 C52 108, 66 106, 75 116 C84 106, 98 108, 101 124 C92 117, 83 119, 75 125 C67 119, 58 117, 49 124 Z" fill="#63a4ff"/>`;
+      } else if (charType === "momonga") {
+        bodyColor = "#ffffff";
+        earsSVG = `
+          <circle cx="52" cy="112" r="9" fill="#9eb8d9" stroke="#2b2118" stroke-width="2.2"/>
+          <circle cx="52" cy="112" r="4.5" fill="#ffffff"/>
+          <circle cx="98" cy="112" r="9" fill="#9eb8d9" stroke="#2b2118" stroke-width="2.2"/>
+          <circle cx="98" cy="112" r="4.5" fill="#ffffff"/>
+        `;
+        headMarkSVG = `<path d="M58 110 Q75 103 92 110 Q84 116 75 114 Q66 116 58 110 Z" fill="#9eb8d9"/>`;
+      } else if (charType === "kurimanju") {
+        bodyColor = "#fff8eb";
+        earsSVG = `
+          <circle cx="52" cy="115" r="7" fill="#a6754b" stroke="#2b2118" stroke-width="2.2"/>
+          <circle cx="98" cy="115" r="7" fill="#a6754b" stroke="#2b2118" stroke-width="2.2"/>
+        `;
+        headMarkSVG = `<path d="M49 125 C50 107, 100 107, 101 125 C88 121, 62 121, 49 125 Z" fill="#a6754b"/>`;
+      } else if (charType === "rakko") {
+        bodyColor = "#f5e6d3";
+        earsSVG = `
+          <circle cx="51" cy="115" r="7.5" fill="#b08968" stroke="#2b2118" stroke-width="2.2"/>
+          <circle cx="99" cy="115" r="7.5" fill="#b08968" stroke="#2b2118" stroke-width="2.2"/>
+        `;
+        headMarkSVG = `<path d="M68 117 L76 121 M71 115 L73 123" stroke="#8a5a36" stroke-width="1.8" stroke-linecap="round"/>`;
+      } else {
+        // 吉伊卡哇 Chiikawa
+        bodyColor = "#ffffff";
+        earsSVG = `
+          <circle cx="53" cy="112" r="7.5" fill="#ffffff" stroke="#2b2118" stroke-width="2.3"/>
+          <circle cx="97" cy="112" r="7.5" fill="#ffffff" stroke="#2b2118" stroke-width="2.3"/>
+        `;
+      }
+
+      // 專屬服裝與頭飾（國王衣裳＋皇冠、皇后禮服＋后冠、騎士盔甲、愚者行囊等）
+      let costumeBackSVG = "";
+      let costumeFrontSVG = "";
+      let headgearSVG = "";
+      let propSVG = "";
+
       if (isKing) {
-        headgear = `
-          <path d="M52 35 L56 15 L67 26 L75 11 L83 26 L94 15 L98 35 Z" fill="#ffd43b" stroke="#8a4b08" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="75" cy="25" r="3.4" fill="#e03131"/>
-          <circle cx="62" cy="29" r="2.3" fill="#228be6"/>
-          <circle cx="88" cy="29" r="2.3" fill="#2f9e44"/>
+        // 國王牌：皇家紅披風、白毛領、黃金鑲寶石皇冠、手持權杖
+        costumeBackSVG = `<path d="M44 148 L36 186 Q75 196 114 186 L106 148 Z" fill="#c92a2a" stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round"/>`;
+        costumeFrontSVG = `
+          <path d="M51 154 Q75 166 99 154 L103 163 Q75 174 47 163 Z" fill="#ffffff" stroke="#2b2118" stroke-width="1.8"/>
+          <circle cx="58" cy="162" r="1.8" fill="#2b2118"/><circle cx="75" cy="166" r="1.8" fill="#2b2118"/><circle cx="92" cy="162" r="1.8" fill="#2b2118"/>
+          <rect x="53" y="172" width="44" height="6" rx="2" fill="#ffd43b" stroke="#2b2118" stroke-width="1.5"/>
         `;
+        headgearSVG = `
+          <path d="M59 109 L62 93 L70 101 L75 89 L80 101 L88 93 L91 109 Z" fill="#ffd43b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="75" cy="101" r="2.6" fill="#e03131"/>
+        `;
+        propSVG = `<text x="108" y="160" text-anchor="middle" font-size="20">👑</text>`;
       } else if (isQueen) {
-        headgear = `
-          <path d="M55 35 Q64 18 75 14 Q86 18 95 35 Z" fill="#ffe066" stroke="#b06000" stroke-width="2"/>
-          <circle cx="75" cy="23" r="3.4" fill="#ff6b9d"/>
-          <circle cx="63" cy="29" r="2.2" fill="#ffffff"/>
-          <circle cx="87" cy="29" r="2.2" fill="#ffffff"/>
+        // 皇后牌：優雅蕾絲領、粉紅皇袍、小后冠
+        costumeBackSVG = `<path d="M46 150 L40 186 Q75 194 110 186 L104 150 Z" fill="#ff87ab" stroke="#2b2118" stroke-width="2.1"/>`;
+        costumeFrontSVG = `
+          <path d="M54 156 Q65 165 75 158 Q85 165 96 156" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="75" cy="167" r="5" fill="#ffd43b" stroke="#2b2118" stroke-width="1.6"/>
         `;
+        headgearSVG = `
+          <path d="M61 109 Q68 96 75 93 Q82 96 89 109 Z" fill="#ffe066" stroke="#2b2118" stroke-width="1.8"/>
+          <circle cx="75" cy="100" r="2.5" fill="#ff6b9d"/>
+        `;
+        propSVG = `<text x="108" y="160" text-anchor="middle" font-size="18">💐</text>`;
       } else if (isKnight) {
-        headgear = `
-          <path d="M74 14 Q98 4 104 23 Q89 21 76 29 Z" fill="${card.accent}" stroke="#3b2d4a" stroke-width="1.6"/>
-          <rect x="63" y="24" width="24" height="11" rx="5" fill="#ced4da" stroke="#495057" stroke-width="1.8"/>
+        // 騎士牌：銀色胸甲＋羽盔＋花色武器
+        costumeFrontSVG = `
+          <path d="M54 155 L96 155 L92 178 L75 184 L58 178 Z" fill="#dee2e6" stroke="#2b2118" stroke-width="1.9"/>
+          <path d="M75 158 L75 180 M63 166 L87 166" stroke="${card.accent}" stroke-width="2.5"/>
         `;
+        headgearSVG = `
+          <path d="M74 91 Q95 83 101 99 Q88 98 76 104 Z" fill="${card.accent}" stroke="#2b2118" stroke-width="1.6"/>
+          <rect x="64" y="100" width="22" height="9" rx="4" fill="#ced4da" stroke="#2b2118" stroke-width="1.8"/>
+        `;
+        propSVG = `<text x="109" y="158" text-anchor="middle" font-size="19">${card.icon}</text>`;
       } else if (isPage) {
-        headgear = `
-          <path d="M54 33 Q75 15 96 33 Z" fill="${card.accent}" stroke="#3b2d4a" stroke-width="1.8"/>
-          <path d="M88 25 Q103 13 107 23 Q97 27 88 27 Z" fill="#ffd43b" stroke="#8a4b08" stroke-width="1.4"/>
+        // 愚者／侍者：還原附圖烏薩奇背著行囊木棒＋手拿白花！
+        costumeBackSVG = `
+          <line x1="42" y1="162" x2="108" y2="122" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <line x1="42" y1="162" x2="108" y2="122" stroke="#2b2118" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="101" cy="134" rx="12" ry="11" fill="#8b9467" stroke="#2b2118" stroke-width="2"/>
         `;
-      } else if (isDevil) {
-        headgear = `
-          <path d="M55 35 L47 16 L64 29 Z" fill="#3b2d4a"/>
-          <path d="M95 35 L103 16 L86 29 Z" fill="#3b2d4a"/>
-        `;
-      } else if (isMystic) {
-        headgear = `
-          <ellipse cx="75" cy="21" rx="19" ry="5" fill="none" stroke="#ffd43b" stroke-width="2.6"/>
-          <text x="75" y="21" text-anchor="middle" font-size="14">${card.icon}</text>
-        `;
+        propSVG = `<text x="98" y="166" text-anchor="middle" font-size="17">${isFool ? "🤍" : card.icon}</text>`;
       } else {
-        // 附圖經典：頭頂趴著一隻圓滾滾迷你小倉鼠
-        headgear = `
-          <ellipse cx="75" cy="23" rx="15" ry="10.5" fill="#d97236" stroke="#5c2b0e" stroke-width="1.9"/>
-          <ellipse cx="81" cy="18" rx="3.5" ry="1.8" fill="#ffffff" opacity="0.55" transform="rotate(-15 81 18)"/>
-          <circle cx="64" cy="17" r="3.6" fill="#d97236" stroke="#5c2b0e" stroke-width="1.5"/>
-          <circle cx="86" cy="17" r="3.6" fill="#d97236" stroke="#5c2b0e" stroke-width="1.5"/>
-          <circle cx="71.5" cy="22" r="1.2" fill="#3b2d4a"/>
-          <circle cx="78.5" cy="22" r="1.2" fill="#3b2d4a"/>
-          <ellipse cx="75" cy="25.5" rx="2.8" ry="1.9" fill="#fff0e5"/>
+        // 其他牌：可愛領巾披風＋專屬花色／大牌道具
+        costumeFrontSVG = `
+          <path d="M54 156 Q75 166 96 156 L92 164 Q75 172 58 164 Z" fill="${card.accent}" stroke="#2b2118" stroke-width="1.6"/>
+          <circle cx="75" cy="164" r="3.5" fill="#fff3bf" stroke="#2b2118" stroke-width="1.3"/>
         `;
+        propSVG = `<text x="108" y="160" text-anchor="middle" font-size="18">${card.icon}</text>`;
       }
 
-      // 專屬服裝細節（國王白毛皇家披風＋腰帶 / 皇后蕾絲禮服 / 騎士胸甲 / 附圖經典斗篷結）
-      let outfitDetail = "";
-      if (isKing) {
-        outfitDetail = `
-          <path d="M47 117 Q75 131 103 117 L107 129 Q75 142 43 129 Z" fill="#ffffff" stroke="#8a4b08" stroke-width="1.8"/>
-          <circle cx="55" cy="127" r="2.1" fill="#3b2d4a"/><circle cx="75" cy="133" r="2.1" fill="#3b2d4a"/><circle cx="95" cy="127" r="2.1" fill="#3b2d4a"/>
-          <rect x="48" y="145" width="54" height="8" rx="2" fill="#ffd43b" stroke="#8a4b08" stroke-width="1.5"/>
-          <rect x="70" y="143" width="10" height="11" rx="2" fill="#fff3bf" stroke="#8a4b08" stroke-width="1.4"/>
-        `;
-      } else if (isQueen) {
-        outfitDetail = `
-          <path d="M51 119 Q63 130 75 121 Q87 130 99 119" fill="none" stroke="#ff6b9d" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="75" cy="133" r="6.5" fill="#ff6b9d" stroke="#ffd43b" stroke-width="1.8"/>
-          <circle cx="75" cy="133" r="2.3" fill="#ffffff"/>
-        `;
-      } else if (isKnight) {
-        outfitDetail = `
-          <path d="M53 121 L97 121 L93 149 L75 157 L57 149 Z" fill="#dee2e6" stroke="#495057" stroke-width="1.9"/>
-          <path d="M75 124 L75 153 M61 135 L89 135" stroke="${card.accent}" stroke-width="2.6"/>
-        `;
-      } else {
-        outfitDetail = `
-          <path d="M55 117 Q75 129 95 117" fill="none" stroke="#5c2b0e" stroke-width="2.3" stroke-linecap="round"/>
-          <circle cx="75" cy="124" r="5.2" fill="${cloakColor}" stroke="#5c2b0e" stroke-width="1.8"/>
-          <circle cx="75" cy="144" r="9.5" fill="${card.bg}" stroke="${trimColor}" stroke-width="1.7"/>
-          <text x="75" y="148" text-anchor="middle" font-size="11.5">${card.icon}</text>
-        `;
+      // 表情（烏薩奇為附圖元氣張嘴笑，其餘為經典吉伊卡哇 ω 可愛嘴）
+      const mouthSVG = charType === "usagi"
+        ? `<path d="M70 137 Q75 135 80 137 Q78 145 75 145 Q72 145 70 137 Z" fill="#ff87ab" stroke="#2b2118" stroke-width="1.8"/>`
+        : `<path d="M69 138 Q72 142 75 138 Q78 142 81 138" fill="none" stroke="#2b2118" stroke-width="1.9" stroke-linecap="round"/>`;
+
+      // 太陽放射光芒線條（還原附圖風格）
+      let sunRays = "";
+      for (let a = 0; a < 12; a++) {
+        const rad = (a * 30 * Math.PI) / 180;
+        const x1 = 118 + Math.cos(rad) * 20;
+        const y1 = 56 + Math.sin(rad) * 20;
+        const x2 = 118 + Math.cos(rad) * 58;
+        const y2 = 56 + Math.sin(rad) * 58;
+        sunRays += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8a6d3b" stroke-width="0.9" opacity="0.45"/>`;
       }
-
-      // 高舉的手拿著對應牌面道具
-      const handProp = isKing ? "👑" : (isQueen ? "💐" : card.icon);
-
-      // 小阿爾克那 1-10 顯示數字徽章
-      const cornerBadge = card.rankIndex !== null && card.rankIndex < 10
-        ? `<circle cx="24" cy="24" r="11" fill="#ffffff" stroke="${card.accent}" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="${card.accent}">${card.rankIndex + 1}</text>`
-        : `<text x="16" y="28" font-size="14">✨</text>`;
-
-      // 表情（預設為附圖經典元氣大張口笑臉）
-      const mouthSVG = isLovers
-        ? `<path d="M67 101 Q75 110 83 101 Q75 104 67 101 Z" fill="#ff6b9d" stroke="#5c2b0e" stroke-width="1.6"/>`
-        : `<path d="M62 98 Q75 95 88 98 Q88 114 75 114 Q62 114 62 98 Z" fill="#d66b78" stroke="#5c2b0e" stroke-width="1.9"/>
-           <path d="M66 106 Q75 102 84 106 Q75 113 66 106 Z" fill="#ff9eb5"/>`;
 
       return `
         <svg viewBox="0 0 150 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <pattern id="dots_${uid}" width="14" height="14" patternUnits="userSpaceOnUse">
-              <circle cx="7" cy="7" r="2.7" fill="#ff922b" opacity="0.26"/>
-            </pattern>
-            <linearGradient id="hbg_${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${isSun ? '#ffe066' : '#fff3bf'}"/>
-              <stop offset="55%" stop-color="${card.bg}"/>
-              <stop offset="100%" stop-color="#ffffff"/>
+            <clipPath id="arch_${uid}">
+              <rect x="14" y="16" width="122" height="198" rx="34" ry="34"/>
+            </clipPath>
+            <linearGradient id="sky_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${isFool ? '#fff236' : card.bg}"/>
+              <stop offset="70%" stop-color="#fffdf0"/>
+              <stop offset="100%" stop-color="#bfe7ff"/>
             </linearGradient>
           </defs>
 
-          <!-- 附圖元氣黃白波點動漫背景 -->
-          <rect x="0" y="0" width="150" height="230" fill="url(#hbg_${uid})"/>
-          <rect x="0" y="0" width="150" height="230" fill="url(#dots_${uid})"/>
-          <rect x="5" y="5" width="140" height="220" rx="11" fill="none" stroke="${trimColor}" stroke-width="3"/>
+          <!-- 白色外框底 -->
+          <rect x="0" y="0" width="150" height="230" fill="#ffffff"/>
 
-          ${cornerBadge}
-          <text x="122" y="28" font-size="13">${isWorld ? "🌈" : "🌟"}</text>
+          <!-- 拱形塔羅畫框內容 -->
+          <g clip-path="url(#arch_${uid})">
+            <rect x="14" y="16" width="122" height="198" fill="url(#sky_${uid})"/>
 
-          <!-- 招牌倉鼠斗篷外層 -->
-          <path d="M33 86 C31 41, 52 29, 75 29 C98 29, 119 41, 117 86 L125 166 Q75 174 25 166 Z"
-                fill="${cloakColor}" stroke="#5c2b0e" stroke-width="2.4" stroke-linejoin="round"/>
-          <!-- 斗篷頂部光澤高光（還原附圖質感） -->
-          <ellipse cx="56" cy="45" rx="6" ry="3" fill="#ffffff" opacity="0.45" transform="rotate(-20 56 45)"/>
-          <!-- 倉鼠圓耳朵 -->
-          <circle cx="42" cy="43" r="9.5" fill="${cloakColor}" stroke="#5c2b0e" stroke-width="2.2"/>
-          <circle cx="42" cy="43" r="4.5" fill="#ffd8a8"/>
-          <circle cx="108" cy="43" r="9.5" fill="${cloakColor}" stroke="#5c2b0e" stroke-width="2.2"/>
-          <circle cx="108" cy="43" r="4.5" fill="#ffd8a8"/>
-          <!-- 斗篷正中央迷你倉鼠小表情 -->
-          <ellipse cx="75" cy="40" rx="4.5" ry="3.2" fill="#fff0e5"/>
-          <circle cx="73.5" cy="39" r="0.9" fill="#5c2b0e"/>
-          <circle cx="76.5" cy="39" r="0.9" fill="#5c2b0e"/>
+            <!-- 右上角太陽與光芒 -->
+            ${sunRays}
+            <circle cx="118" cy="56" r="18" fill="#ffffff" stroke="#2b2118" stroke-width="1.3"/>
 
-          <!-- 專屬頭飾／頭頂小倉鼠 -->
-          ${headgear}
+            <!-- 遠處雪山與草地／懸崖（還原附圖層次） -->
+            <path d="M14 146 L38 134 L60 144 L88 128 L114 136 L136 122 L136 214 L14 214 Z" fill="#8ecae6" opacity="0.55"/>
+            <path d="M14 172 Q58 158 96 168 L136 156 L136 214 L14 214 Z" fill="#f3cfa0" stroke="#2b2118" stroke-width="1.8"/>
+            <path d="M36 172 L52 192 L82 184 L108 214 L136 214 L136 164 Z" fill="#d99b66" opacity="0.65"/>
 
-          <!-- 蜜桃金長直內層頭髮 -->
-          <path d="M40 94 L35 162 L115 162 L110 94 Z" fill="#f7c896" stroke="#8a5a36" stroke-width="1.4"/>
+            <!-- 角色披風／行囊後層 -->
+            ${costumeBackSVG}
 
-          <!-- Q版小身體＋專屬服裝 -->
-          <path d="M50 118 L100 118 L109 164 Q75 171 41 164 Z" fill="${shirtColor}" stroke="#5c2b0e" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- 附圖粉紅小短褲 -->
-          <rect x="52" y="162" width="14" height="10" rx="3" fill="#ff6b9d" stroke="#5c2b0e" stroke-width="1.6"/>
-          <rect x="84" y="162" width="14" height="10" rx="3" fill="#ff6b9d" stroke="#5c2b0e" stroke-width="1.6"/>
+            <!-- 吉伊卡哇角色耳朵 -->
+            ${earsSVG}
 
-          <!-- 附圖經典姿勢：左手貼胸、右手高舉拿牌面道具 -->
-          <path d="M52 126 Q64 132 72 126" fill="none" stroke="${shirtColor}" stroke-width="9" stroke-linecap="round"/>
-          <path d="M52 126 Q64 132 72 126" fill="none" stroke="#5c2b0e" stroke-width="2" stroke-linecap="round"/>
-          <path d="M97 124 L120 88" stroke="${shirtColor}" stroke-width="10" stroke-linecap="round"/>
-          <path d="M97 124 L120 88" stroke="#5c2b0e" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="122" cy="84" r="5" fill="#fff0e5" stroke="#5c2b0e" stroke-width="1.6"/>
-          <text x="124" y="75" text-anchor="middle" font-size="18">${handProp}</text>
+            <!-- 圓滾滾一體成形身體與頭 -->
+            <path d="M51 142 C46 116, 56 106, 75 106 C94 106, 104 116, 99 142 C104 162, 100 180, 90 182 L88 189 C84 191, 80 189, 80 183 L70 183 C70 189, 66 191, 62 189 L60 182 C50 180, 46 162, 51 142 Z"
+                  fill="${bodyColor}" stroke="#2b2118" stroke-width="2.3" stroke-linejoin="round"/>
 
-          <!-- 專屬服裝細節 -->
-          ${outfitDetail}
+            <!-- 角色頭部花紋（小八藍毛 / 栗子帽等） -->
+            ${headMarkSVG}
 
-          <!-- 圓潤可愛臉蛋 -->
-          <ellipse cx="75" cy="86" rx="32" ry="29" fill="#fff2e6" stroke="#5c2b0e" stroke-width="2"/>
+            <!-- 可愛小短手 -->
+            <ellipse cx="48" cy="156" rx="5.5" ry="4" fill="${bodyColor}" stroke="#2b2118" stroke-width="2" transform="rotate(-20 48 156)"/>
+            <ellipse cx="101" cy="156" rx="5.5" ry="4" fill="${bodyColor}" stroke="#2b2118" stroke-width="2" transform="rotate(20 101 156)"/>
 
-          <!-- 招牌蜜桃金劉海 -->
-          <path d="M42 84 C42 56, 56 48, 75 48 C94 48, 108 56, 108 84
-                   L101 70 L95 82 L88 67 L79 84 L73 66 L64 83 L56 68 L48 82 Z"
-                fill="#f7c896" stroke="#8a5a36" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- 角色專屬服裝前層 -->
+            ${costumeFrontSVG}
 
-          <!-- 附圖招牌元氣粗眉 -->
-          <path d="M50 74 L67 78" stroke="#3b2d4a" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M100 74 L83 78" stroke="#3b2d4a" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- 吉伊卡哇招牌五官（黑亮小圓眼＋手繪斜線粉紅腮紅） -->
+            <circle cx="64" cy="131" r="3.4" fill="#2b2118"/>
+            <circle cx="86" cy="131" r="3.4" fill="#2b2118"/>
+            <circle cx="63" cy="129.8" r="1.2" fill="#ffffff"/>
+            <circle cx="85" cy="129.8" r="1.2" fill="#ffffff"/>
+            <ellipse cx="56" cy="137" rx="5.5" ry="3" fill="#ff9eb5" opacity="0.6"/>
+            <ellipse cx="94" cy="137" rx="5.5" ry="3" fill="#ff9eb5" opacity="0.6"/>
+            <path d="M53 138 L55 135 M56 138 L58 135 M92 138 L94 135 M95 138 L97 135" stroke="#e64980" stroke-width="0.9"/>
+            ${mouthSVG}
 
-          <!-- 超大閃亮棕色雙眼 -->
-          <ellipse cx="59" cy="87" rx="8.4" ry="8.9" fill="#4a2511"/>
-          <ellipse cx="91" cy="87" rx="8.4" ry="8.9" fill="#4a2511"/>
-          <circle cx="59" cy="89" r="4.9" fill="#8d491c"/>
-          <circle cx="91" cy="89" r="4.9" fill="#8d491c"/>
-          <circle cx="56" cy="83.5" r="3.2" fill="#ffffff"/>
-          <circle cx="88" cy="83.5" r="3.2" fill="#ffffff"/>
-          <circle cx="62" cy="91" r="1.4" fill="#ffffff"/>
-          <circle cx="94" cy="91" r="1.4" fill="#ffffff"/>
+            <!-- 專屬頭飾（皇冠 / 后冠 / 騎士盔） -->
+            ${headgearSVG}
 
-          <!-- 粉嫩橢圓腮紅 -->
-          <ellipse cx="49" cy="96" rx="6.8" ry="3.8" fill="#ff87ab" opacity="0.65"/>
-          <ellipse cx="101" cy="96" rx="6.8" ry="3.8" fill="#ff87ab" opacity="0.65"/>
+            <!-- 手部道具 -->
+            ${propSVG}
 
-          <!-- 元氣大笑嘴巴 -->
-          ${mouthSVG}
+            <!-- 附圖右下角可愛小白狗夥伴（點綴愚者與旅途牌） -->
+            ${isFool ? `
+              <ellipse cx="112" cy="184" rx="11" ry="8" fill="#ffffff" stroke="#2b2118" stroke-width="1.7"/>
+              <circle cx="109" cy="183" r="1.2" fill="#2b2118"/>
+              <circle cx="115" cy="183" r="1.2" fill="#2b2118"/>
+              <path d="M110 186 Q112 188 114 186" fill="none" stroke="#2b2118" stroke-width="1.2"/>
+            ` : ""}
+          </g>
 
-          <!-- 底部動漫牌名框 -->
-          <rect x="12" y="177" width="126" height="40" rx="10" fill="#ffffff" stroke="${trimColor}" stroke-width="2.2"/>
-          <text x="75" y="195" text-anchor="middle" font-size="13" font-weight="900" fill="#3b2d4a">${card.nameZh}</text>
-          <text x="75" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#d9480f">${card.nameEn}</text>
+          <!-- 拱形外框雙線（還原附圖精緻度） -->
+          <rect x="14" y="16" width="122" height="198" rx="34" ry="34" fill="none" stroke="#2b2118" stroke-width="1.5"/>
+          <rect x="11" y="13" width="128" height="204" rx="36" ry="36" fill="none" stroke="#2b2118" stroke-width="0.7" opacity="0.55"/>
+
+          <!-- 頂部捲軸牌名條（還原附圖 Ribbon） -->
+          <path d="M12 22 L28 28 L12 36 L19 29 Z" fill="#ffffff" stroke="#2b2118" stroke-width="1.2"/>
+          <path d="M138 22 L122 28 L138 36 L131 29 Z" fill="#ffffff" stroke="#2b2118" stroke-width="1.2"/>
+          <path d="M24 27 Q75 18 126 27 L122 46 Q75 38 28 46 Z" fill="#ffffff" stroke="#2b2118" stroke-width="1.5"/>
+
+          <!-- 頂部正中編號圓章 -->
+          <circle cx="75" cy="20" r="11" fill="#ffffff" stroke="#2b2118" stroke-width="1.4"/>
+          <text x="75" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#2b2118">${card.numBadge}</text>
+
+          <!-- 中文牌名與英文牌名 -->
+          <text x="75" y="40" text-anchor="middle" font-size="12.5" font-weight="900" fill="#2b2118" letter-spacing="1.5">${card.shortTitle}</text>
+          <text x="75" y="57" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3b2d4a" font-style="italic">${card.nameEn}</text>
         </svg>
       `;
     }
 
     function generateCardSVG(card) {
-      return selectedArtStyle === "hamster"
-        ? generateHamsterChibiSVG(card)
+      return selectedArtStyle === "chiikawa"
+        ? generateChiikawaTarotSVG(card)
         : generateDefaultChibiSVG(card);
     }
 
@@ -1003,7 +973,7 @@
     // ==========================================
     // 3. 應用程式狀態管理
     // ==========================================
-    let selectedArtStyle = "default"; // "default" | "hamster"
+    let selectedArtStyle = "default"; // "default" | "chiikawa"
     let selectedCategory = null;
     let currentDeck = [];
     let lastDeckSignature = "";
@@ -1199,7 +1169,7 @@
     document.getElementById("reshuffleBtn").addEventListener("click", startShuffleSequence);
 
     // ==========================================
-    // 第三版：逐一開牌 + Gemini API / Enterprise 分析
+    // 第三版：逐一開牌 + 2027 年專屬占卜解析
     // ==========================================
     document.getElementById("revealBtn").addEventListener("click", () => {
       showScreen(3);
@@ -1208,7 +1178,7 @@
 
     async function runRevealAndAnalyze() {
       const positions = ["第一張：2027 基礎能量", "第二張：關鍵轉折與挑戰", "第三張：2027 最終展望"];
-      const styleLabel = selectedArtStyle === "hamster" ? "附圖 Q 版畫風" : "預設畫風";
+      const styleLabel = selectedArtStyle === "chiikawa" ? "吉伊卡哇塔羅牌" : "預設畫風";
       document.getElementById("resultTitle").textContent = `✨ 2027 年【${selectedCategory}】塔羅占卜結果（${styleLabel}）✨`;
 
       const revealRow = document.getElementById("revealRow");
@@ -1240,9 +1210,9 @@
       });
 
       const dialogue = document.getElementById("dialogueContent");
-      const modeTag = document.getElementById("apiModeTag");
+      const statusTag = document.getElementById("readingStatusTag");
       dialogue.textContent = "🔮 正在逐一揭開你的三張命運之牌...";
-      modeTag.textContent = "開牌中...";
+      statusTag.textContent = "開牌中...";
 
       for (let i = 0; i < 3; i++) {
         await new Promise(r => setTimeout(r, 650));
@@ -1251,83 +1221,19 @@
         document.getElementById(`ori${i}`).style.opacity = "1";
       }
 
-      await new Promise(r => setTimeout(r, 500));
-      dialogue.textContent = `✨ 正在透過 Gemini 分析你的 2027 年【${selectedCategory}】運勢，請稍候...`;
-
-      const analysisText = await fetchTarotAnalysis(selectedCategory, chosenCards);
+      await new Promise(r => setTimeout(r, 450));
+      statusTag.textContent = "2027 專屬解牌完成 ✨";
+      const analysisText = buildTarotReading(selectedCategory, chosenCards);
       typewriterEffect(dialogue, analysisText);
     }
 
-    async function fetchTarotAnalysis(category, cards) {
-      const proxyUrl = localStorage.getItem("tarot_proxy_url") || "";
-      const apiKey = localStorage.getItem("tarot_gemini_key") || "";
-      const modeTag = document.getElementById("apiModeTag");
-
-      const cardSummary = cards.map((c, idx) =>
-        `第${idx + 1}張：${c.nameZh} (${c.nameEn}) - ${c.isReversed ? "逆位" : "正位"}`
-      ).join("\n");
-
-      const prompt = `你是一位溫暖可愛、富有洞察力的日式動漫風格塔羅占卜師。
-今天是 2026 年 12 月 24 日，請針對使用者的「明年 2027 年【${category}】運勢」進行深度塔羅占卜分析。
-
-使用者抽出的三張塔羅牌如下：
-${cardSummary}
-
-請用繁體中文（香港親切自然語氣）輸出：
-1. 【2027 年整體運勢總評】（先給一句重點結論）
-2. 【三張牌逐張解讀】（結合 2027 年的${category}情境與正逆位含義）
-3. 【2027 年開運行動建議】（給出 2-3 個具體可執行的建議）`;
-
-      if (proxyUrl) {
-        try {
-          modeTag.textContent = "已連線：Gemini Enterprise Proxy";
-          const res = await fetch(proxyUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ category, targetYear: 2027, date: "2026-12-24", cards, prompt })
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          return data.analysis || data.text || JSON.stringify(data);
-        } catch (err) {
-          modeTag.textContent = "Proxy 連線失敗，已切換內建解牌";
-          return buildLocalFallbackReading(category, cards, `（備註：Proxy 連線失敗：${err.message}）\n\n`);
-        }
-      }
-
-      if (apiKey) {
-        try {
-          modeTag.textContent = "已連線：Gemini API";
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            })
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) return text;
-          throw new Error("未取得有效回覆");
-        } catch (err) {
-          modeTag.textContent = "API 呼叫失敗，已切換內建解牌";
-          return buildLocalFallbackReading(category, cards, `（備註：Gemini API 呼叫失敗：${err.message}）\n\n`);
-        }
-      }
-
-      modeTag.textContent = "展示模式（可於右上角綁定 Gemini API）";
-      return buildLocalFallbackReading(category, cards, "");
-    }
-
-    function buildLocalFallbackReading(category, cards, prefix) {
+    function buildTarotReading(category, cards) {
       const c1 = cards[0], c2 = cards[1], c3 = cards[2];
       const m1 = c1.isReversed ? c1.revMeaning : c1.upMeaning;
       const m2 = c2.isReversed ? c2.revMeaning : c2.upMeaning;
       const m3 = c3.isReversed ? c3.revMeaning : c3.upMeaning;
 
-      return `${prefix}🌟 【2027 年${category}運勢總評】
+      return `🌟 【2027 年${category}運勢總評】
 從今天（2026 年 12 月 24 日）邁入 2027 年，你的${category}運勢將呈現「先整理步調、中段突破、年底收成」的成長曲線！這三張牌提醒你：只要抓緊核心方向，2027 年將會是很有成就感的一年。
 
 🃏 【三張塔羅牌逐張解讀】
@@ -1342,8 +1248,7 @@ ${cardSummary}
 
 💡 【2027 年開運行動建議】
 • 把握 2027 年第一季的規劃黃金期，把${category}相關目標拆解成每月可追蹤的小里程碑。
-• 遇到逆位牌提醒的課題時，先停一停深呼吸，別急著做衝動決定。
-• 點擊右上角「⚙️ Gemini API 設定」輸入你的 Gemini Enterprise Proxy 或 API Key，即可解鎖更深入的 AI 專屬長篇占卜分析！`;
+• 遇到逆位牌提醒的課題時，先停一停深呼吸，別急著做衝動決定。`;
     }
 
     function typewriterEffect(el, text) {
@@ -1362,23 +1267,6 @@ ${cardSummary}
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("selected"));
       document.getElementById("startBtn").disabled = true;
       showScreen(1);
-    });
-
-    // ==========================================
-    // API 設定彈窗邏輯
-    // ==========================================
-    const modal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", () => {
-      document.getElementById("proxyUrlInput").value = localStorage.getItem("tarot_proxy_url") || "";
-      document.getElementById("apiKeyInput").value = localStorage.getItem("tarot_gemini_key") || "";
-      modal.classList.add("open");
-    });
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      localStorage.setItem("tarot_proxy_url", document.getElementById("proxyUrlInput").value.trim());
-      localStorage.setItem("tarot_gemini_key", document.getElementById("apiKeyInput").value.trim());
-      modal.classList.remove("open");
-      alert("設定已儲存！下次公佈結果時即會套用。");
     });
   </script>
 </body>
