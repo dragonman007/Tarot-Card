@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>✨ 星願 Q 版塔羅占卜 2027 ✨</title>
+  <title>✨ 星願 Q 版塔羅占卜 ✨</title>
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 50%, #e0f2fe 100%);
@@ -112,9 +112,10 @@
       font-size: 0.95rem;
       color: #6b5b7b;
       margin-bottom: 18px;
+      line-height: 1.6;
     }
     .section-label {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--secondary);
       margin: 0 0 10px;
@@ -153,35 +154,83 @@
     .style-btn .style-name { font-size: 0.98rem; font-weight: 800; }
     .style-btn .style-desc { font-size: 0.76rem; color: #7c5c94; font-weight: 600; }
 
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 26px;
+    /* 問題輸入對話框 */
+    .question-box-wrap {
+      width: 100%;
+      margin-bottom: 22px;
+      text-align: left;
     }
-    .cat-btn {
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .question-header .section-label {
+      margin: 0;
+    }
+    .voice-btn {
       background: #fff;
+      border: 2px solid #d0bfff;
+      color: var(--secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .voice-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .voice-btn.recording {
+      background: #ffe3e3;
+      border-color: #fa5252;
+      color: #c92a2a;
+      animation: pulseRec 1.2s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 82, 82, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(250, 82, 82, 0); }
+    }
+    .question-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 14px 16px;
       border: 3px solid #f1e6ff;
       border-radius: 20px;
-      padding: 18px 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 1.1rem;
-      font-weight: 800;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.6;
       color: var(--text);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .cat-btn .emoji { font-size: 2rem; }
-    .cat-btn:hover { transform: translateY(-2px); border-color: #ffadd2; }
-    .cat-btn.selected {
-      background: linear-gradient(135deg, #fff0f6, #f3e8ff);
+    .question-textarea::placeholder {
+      color: #a39bb0;
+    }
+    .question-textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);
-      color: var(--primary-dark);
+      box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.16);
     }
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 0 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .voice-hint { color: #7c5c94; }
+    .char-counter { color: #e64980; }
+    .char-counter.valid { color: #2b8a3e; }
 
     /* ========== 第二版：洗牌與抽卡 ========== */
     .status-pill {
@@ -476,7 +525,7 @@
       font-weight: 700;
     }
     .dialogue-content {
-      line-height: 1.8;
+      line-height: 1.85;
       font-size: 0.98rem;
       white-space: pre-wrap;
       color: #3b2d4a;
@@ -487,39 +536,48 @@
 <body>
   <div class="app">
     <div class="top-bar">
-      <div class="brand">🔮 星願 Q 版塔羅 2027</div>
+      <div class="brand">🔮 星願 Q 版塔羅</div>
     </div>
 
     <!-- ==================== 第一版：主頁 ==================== -->
     <section id="screen1" class="screen active">
       <div class="hero-card">
         <div style="font-size: 2.8rem;">🌸✨🔮✨🌸</div>
-        <h1 class="hero-title">2027 專屬塔羅占卜</h1>
-        <p class="hero-sub">今日日期：2026 年 12 月 24 日<br/>請選擇塔羅牌畫風與想預測的 2027 年運勢範疇：</p>
+        <h1 class="hero-title">專屬 Q 版塔羅占卜</h1>
+        <p class="hero-sub">今日日期：<span id="todayDateText"></span><br/>請選擇塔羅牌畫風：</p>
 
         <p class="section-label">🎨 1. 選擇塔羅牌畫風</p>
         <div class="style-grid" id="styleGrid">
-          <button class="style-btn selected" data-style="default">
+          <button class="style-btn selected" data-style="default" type="button">
             <span class="style-icon">🎀</span>
             <span class="style-name">預設</span>
             <span class="style-desc">經典星願 Q 版</span>
           </button>
-          <button class="style-btn" data-style="tennisdoll">
+          <button class="style-btn" data-style="tennisdoll" type="button">
             <span class="style-icon">🎾</span>
             <span class="style-name">網球公仔塔羅牌</span>
             <span class="style-desc">附圖毛絨公仔 78 張換裝</span>
           </button>
         </div>
 
-        <p class="section-label">🔮 2. 選擇占卜主題</p>
-        <div class="category-grid" id="categoryGrid">
-          <button class="cat-btn" data-cat="事業"><span class="emoji">💼</span>事業</button>
-          <button class="cat-btn" data-cat="感情"><span class="emoji">💖</span>感情</button>
-          <button class="cat-btn" data-cat="學業"><span class="emoji">📚</span>學業</button>
-          <button class="cat-btn" data-cat="財富"><span class="emoji">💰</span>財富</button>
+        <div class="question-box-wrap">
+          <div class="question-header">
+            <p class="section-label">🌙 2. 傾訴你的心願與疑問</p>
+            <button class="voice-btn" id="voiceBtn" type="button">🎤 語音輸入</button>
+          </div>
+          <textarea
+            id="questionInput"
+            class="question-textarea"
+            maxlength="1000"
+            placeholder="請填上你想知道的事情～不少於10個字"
+          ></textarea>
+          <div class="question-meta">
+            <span class="voice-hint" id="voiceStatus">支援中英文、標點符號與語音輸入</span>
+            <span class="char-counter" id="charCounter">0 / 1000 字（還差 10 字）</span>
+          </div>
         </div>
 
-        <button class="btn btn-primary" id="startBtn" disabled>開始占卜 ✨</button>
+        <button class="btn btn-primary" id="startBtn" type="button" disabled>開始占卜 ✨</button>
       </div>
     </section>
 
@@ -550,14 +608,14 @@
       </div>
 
       <div class="action-row">
-        <button class="btn btn-secondary" id="reshuffleBtn">🔀 重新洗牌</button>
-        <button class="btn btn-primary" id="revealBtn" disabled>✨ 公佈結果</button>
+        <button class="btn btn-secondary" id="reshuffleBtn" type="button">🔀 重新洗牌</button>
+        <button class="btn btn-primary" id="revealBtn" type="button" disabled>✨ 公佈結果</button>
       </div>
     </section>
 
     <!-- ==================== 第三版：公佈結果與解牌 ==================== -->
     <section id="screen3" class="screen">
-      <div class="status-pill" id="resultTitle">2027 年運勢占卜結果</div>
+      <div class="status-pill" id="resultTitle">專屬塔羅占卜結果</div>
 
       <div class="reveal-row" id="revealRow"></div>
 
@@ -569,11 +627,20 @@
         <div class="dialogue-content" id="dialogueContent">正在開啟塔羅牌...</div>
       </div>
 
-      <button class="btn btn-primary" id="homeBtn">🏠 回到主頁</button>
+      <button class="btn btn-primary" id="homeBtn" type="button">🏠 回到主頁</button>
     </section>
   </div>
 
   <script>
+    // ==========================================
+    // 0. 動態取得當天日期
+    // ==========================================
+    function getFormattedToday() {
+      const now = new Date();
+      return `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日`;
+    }
+    document.getElementById("todayDateText").textContent = getFormattedToday();
+
     // ==========================================
     // 1. 建立完整 78 張塔羅牌資料庫
     // ==========================================
@@ -603,10 +670,10 @@
     ];
 
     const SUITS = [
-      { key: "wands", zh: "權杖", en: "Wands", icon: "🔥", bg: "#fff4e6", accent: "#f76707", domain: "行動與熱情" },
-      { key: "cups", zh: "聖杯", en: "Cups", icon: "🏆", bg: "#e7f5ff", accent: "#228be6", domain: "情感與人際" },
-      { key: "swords", zh: "寶劍", en: "Swords", icon: "⚔️", bg: "#f3f0ff", accent: "#7950f2", domain: "思維與決斷" },
-      { key: "pentacles", zh: "錢幣", en: "Pentacles", icon: "🪙", bg: "#ebfbee", accent: "#2f9e44", domain: "實務與財富" }
+      { key: "wands", zh: "權杖", en: "Wands", icon: "🔥", bg: "#fff4e6", accent: "#f76707", domain: "行動與熱情", element: "火元素（行動、企圖心與推進力）" },
+      { key: "cups", zh: "聖杯", en: "Cups", icon: "🏆", bg: "#e7f5ff", accent: "#228be6", domain: "情感與人際", element: "水元素（感受、人際連結與直覺）" },
+      { key: "swords", zh: "寶劍", en: "Swords", icon: "⚔️", bg: "#f3f0ff", accent: "#7950f2", domain: "思維與決斷", element: "風元素（理性分析、溝通與抉擇）" },
+      { key: "pentacles", zh: "錢幣", en: "Pentacles", icon: "🪙", bg: "#ebfbee", accent: "#2f9e44", domain: "實務與財富", element: "土元素（現實基礎、資源與實質成果）" }
     ];
 
     const RANKS = [
@@ -640,6 +707,7 @@
         upMeaning: m[6],
         revMeaning: m[7],
         arcana: "major",
+        element: "大阿爾克那（關鍵轉折與人生課題）",
         majorIndex: idx,
         rankIndex: null
       });
@@ -658,6 +726,7 @@
           upMeaning: `${s.domain}呈現「${r[3]}」`,
           revMeaning: `${s.domain}提醒「${r[4]}」`,
           arcana: s.key,
+          element: s.element,
           majorIndex: null,
           rankIndex: idx
         });
@@ -716,19 +785,17 @@
     // ==========================================
     function generateTennisDollSVG(card) {
       const uid = `td_${card.id}`;
-      const isKing = card.id === "M4" || card.rankIndex === 13;        // 皇帝 / 四花色國王
-      const isQueen = card.id === "M3" || card.rankIndex === 12;       // 皇后 / 四花色皇后
-      const isKnight = card.id === "M7" || card.rankIndex === 11;      // 戰車 / 四花色騎士
-      const isPage = card.id === "M0" || card.rankIndex === 10;        // 愚者 / 四花色侍者
+      const isKing = card.id === "M4" || card.rankIndex === 13;
+      const isQueen = card.id === "M3" || card.rankIndex === 12;
+      const isKnight = card.id === "M7" || card.rankIndex === 11;
+      const isPage = card.id === "M0" || card.rankIndex === 10;
 
-      // 角色分配：以兩張附圖毛絨網球公仔為主角，延伸 4 款同系列網球公仔
       const hash = card.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
       const variants = ["pink_corgi", "blue_cool", "yellow_classic", "purple_star"];
       let variant = variants[hash % variants.length];
-      if (isQueen) variant = "pink_corgi";       // 皇后牌優先由粉紅柯基雙馬尾公仔擔綱
-      else if (isKing || isKnight) variant = "blue_cool"; // 國王/騎士優先由淺藍潮髮公仔擔綱
+      if (isQueen) variant = "pink_corgi";
+      else if (isKing || isKnight) variant = "blue_cool";
 
-      // 網球本體配色
       const palettes = {
         pink_corgi:     { ball: "#f7a8c4", shade: "#e685a8", seam: "#fff3f7", blush: "#e87898" },
         blue_cool:      { ball: "#a9d6e5", shade: "#89c2d9", seam: "#f5f1e6", blush: "#ea9ab2" },
@@ -737,21 +804,16 @@
       };
       const pal = palettes[variant];
 
-      // 頭頂特色造型（還原附圖一：柯基犬頭套＋粉紅雙馬尾；附圖二：深藍層次動漫髮型）
       let topStyleSVG = "";
       if (variant === "pink_corgi") {
         topStyleSVG = `
-          <!-- 附圖一：兩側粉紅毛絨雙馬尾 -->
           <path d="M40 76 C22 72, 18 98, 28 104 C36 108, 42 96, 44 88 Z" fill="#f7a8c4" stroke="#b56582" stroke-width="1.6"/>
           <path d="M110 76 C128 72, 132 98, 122 104 C114 108, 108 96, 106 88 Z" fill="#f7a8c4" stroke="#b56582" stroke-width="1.6"/>
-          <!-- 柯基犬頭套 -->
           <path d="M36 92 C36 62, 54 56, 75 56 C96 56, 114 62, 114 92 Z" fill="#e68a2e" stroke="#8a4b08" stroke-width="1.8"/>
-          <!-- 柯基尖耳朵 -->
           <path d="M40 76 L46 48 L64 64 Z" fill="#e68a2e" stroke="#8a4b08" stroke-width="1.8" stroke-linejoin="round"/>
           <path d="M45 71 L49 55 L59 65 Z" fill="#f5dcc4"/>
           <path d="M110 76 L104 48 L86 64 Z" fill="#e68a2e" stroke="#8a4b08" stroke-width="1.8" stroke-linejoin="round"/>
           <path d="M105 71 L101 55 L91 65 Z" fill="#f5dcc4"/>
-          <!-- 柯基白色額頭與微笑小臉 -->
           <path d="M72 58 L78 58 L79 74 L71 74 Z" fill="#ffffff"/>
           <ellipse cx="75" cy="79" rx="14" ry="8" fill="#fffaf0"/>
           <circle cx="67" cy="72" r="2.1" fill="#2b2118"/>
@@ -761,7 +823,6 @@
         `;
       } else if (variant === "blue_cool") {
         topStyleSVG = `
-          <!-- 附圖二：深藍層次毛絨動漫髮型 -->
           <path d="M32 96 C26 66, 44 46, 75 46 C106 46, 124 66, 118 96
                    L113 84 L106 94 L102 78 L90 88 L82 74 L68 86 L58 76 L46 90 L39 82 Z"
                 fill="#1d4e73" stroke="#102c42" stroke-width="1.8" stroke-linejoin="round"/>
@@ -769,13 +830,11 @@
         `;
       } else if (variant === "yellow_classic") {
         topStyleSVG = `
-          <!-- 可愛毛絨呆毛＋運動髮帶 -->
           <path d="M75 62 Q68 44 82 48 Q77 56 75 62 Z" fill="#b8e03e" stroke="#5c7a12" stroke-width="1.6"/>
           <path d="M42 78 Q75 66 108 78" fill="none" stroke="#ff6b9d" stroke-width="5" stroke-linecap="round"/>
         `;
       } else {
         topStyleSVG = `
-          <!-- 軟萌毛絨雙圓耳 -->
           <circle cx="48" cy="68" r="10" fill="#d0bfff" stroke="#6741d9" stroke-width="1.7"/>
           <circle cx="48" cy="68" r="5" fill="#fff0f6"/>
           <circle cx="102" cy="68" r="10" fill="#d0bfff" stroke="#6741d9" stroke-width="1.7"/>
@@ -783,13 +842,11 @@
         `;
       }
 
-      // 角色專屬換裝衣裳（國王袍＋皇冠 / 皇后禮服＋后冠 / 騎士胸甲 / 附圖二酷黑銀鍊外套）
       let outfitSVG = "";
       let crownSVG = "";
       let propSVG = "";
 
       if (isKing) {
-        // 國王牌：皇家紅金國王袍＋白毛絨領＋黃金鑲寶石王冠
         outfitSVG = `
           <path d="M35 130 Q75 144 115 130 L110 158 Q75 168 40 158 Z" fill="#c92a2a" stroke="#5c1111" stroke-width="1.9"/>
           <path d="M35 130 Q75 144 115 130 L114 139 Q75 152 36 139 Z" fill="#ffffff" stroke="#8a4b08" stroke-width="1.5"/>
@@ -804,7 +861,6 @@
         `;
         propSVG = `<text x="122" y="128" text-anchor="middle" font-size="20">👑</text>`;
       } else if (isQueen) {
-        // 皇后牌：優雅粉紅蕾絲袍＋珍珠邊＋小后冠
         outfitSVG = `
           <path d="M36 132 Q75 146 114 132 L109 158 Q75 168 41 158 Z" fill="#ff87ab" stroke="#a61e4d" stroke-width="1.8"/>
           <path d="M38 134 Q56 144 75 138 Q94 144 112 134" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
@@ -816,7 +872,6 @@
         `;
         propSVG = `<text x="122" y="128" text-anchor="middle" font-size="18">💐</text>`;
       } else if (isKnight) {
-        // 騎士牌：銀色胸甲＋羽飾頭盔
         outfitSVG = `
           <path d="M37 132 Q75 144 113 132 L108 156 Q75 166 42 156 Z" fill="#ced4da" stroke="#495057" stroke-width="1.9"/>
           <path d="M75 138 L75 160 M56 146 L94 146" stroke="${card.accent}" stroke-width="2.6"/>
@@ -827,7 +882,6 @@
         `;
         propSVG = `<text x="122" y="128" text-anchor="middle" font-size="19">${card.icon}</text>`;
       } else if (variant === "blue_cool") {
-        // 附圖二經典：酷黑拉鍊外套＋銀色金屬鍊條！
         outfitSVG = `
           <path d="M35 130 Q75 144 115 130 L110 158 Q75 168 40 158 Z" fill="#1e1e24" stroke="#000000" stroke-width="1.8"/>
           <line x1="75" y1="138" x2="75" y2="162" stroke="#868e96" stroke-width="2"/>
@@ -835,7 +889,6 @@
         `;
         propSVG = `<text x="122" y="128" text-anchor="middle" font-size="18">${card.icon}</text>`;
       } else if (isPage) {
-        // 侍者／愚者：可愛冒險領巾＋羽帽
         outfitSVG = `
           <path d="M40 134 Q75 148 110 134 L104 148 Q75 160 46 148 Z" fill="${card.accent}" stroke="#3b2d4a" stroke-width="1.6"/>
           <circle cx="75" cy="146" r="4" fill="#fff3bf" stroke="#3b2d4a" stroke-width="1.2"/>
@@ -846,7 +899,6 @@
         `;
         propSVG = `<text x="122" y="128" text-anchor="middle" font-size="18">${card.icon}</text>`;
       } else {
-        // 其餘牌：網球運動領結＋花色徽章
         outfitSVG = `
           <path d="M46 142 Q75 152 104 142" fill="none" stroke="${card.accent}" stroke-width="4" stroke-linecap="round"/>
           <circle cx="75" cy="147" r="7" fill="#ffffff" stroke="${card.accent}" stroke-width="1.8"/>
@@ -872,35 +924,27 @@
             </clipPath>
           </defs>
 
-          <!-- 可愛網球主題卡片背景 -->
           <rect x="0" y="0" width="150" height="230" fill="url(#tbg_${uid})"/>
           <rect x="6" y="6" width="138" height="218" rx="12" fill="none" stroke="${card.accent}" stroke-width="2.4"/>
 
-          <!-- 頂部編號徽章與網球小圖示 -->
           <circle cx="24" cy="24" r="11" fill="#ffffff" stroke="${card.accent}" stroke-width="1.8"/>
           <text x="24" y="28" text-anchor="middle" font-size="10.5" font-weight="900" fill="${card.accent}">${card.numBadge}</text>
           <text x="125" y="28" text-anchor="middle" font-size="13">🎾</text>
 
-          <!-- 底部柔和陰影 -->
           <ellipse cx="75" cy="166" rx="34" ry="6" fill="#000000" opacity="0.1"/>
 
-          <!-- 圓滾滾毛絨網球公仔本體 -->
           <g clip-path="url(#ballClip_${uid})">
             <ellipse cx="75" cy="118" rx="41" ry="44" fill="url(#ball_${uid})"/>
-            <!-- 招牌網球白色雙弧線 -->
             <path d="M46 74 C58 98, 58 138, 46 162" fill="none" stroke="${pal.seam}" stroke-width="4.5" stroke-linecap="round"/>
             <path d="M104 74 C92 98, 92 138, 104 162" fill="none" stroke="${pal.seam}" stroke-width="4.5" stroke-linecap="round"/>
           </g>
           <ellipse cx="75" cy="118" rx="41" ry="44" fill="none" stroke="#5c4b51" stroke-width="1.8" opacity="0.45"/>
 
-          <!-- 頭頂附圖角色造型（柯基犬頭套＋雙馬尾 / 深藍潮髮） -->
           ${topStyleSVG}
 
-          <!-- 附圖招牌：白色毛絨運動遮陽帽簷 -->
           <path d="M38 92 Q75 80 112 92 Q114 98 106 100 Q75 93 44 100 Q36 98 38 92 Z"
                 fill="#ffffff" stroke="#ced4da" stroke-width="1.8" stroke-linejoin="round"/>
 
-          <!-- 網球公仔可愛五官（亮晶晶黑圓鈕扣眼＋粉嫩腮紅＋ω 微笑） -->
           <circle cx="62" cy="116" r="5" fill="#1a1a1a"/>
           <circle cx="88" cy="116" r="5" fill="#1a1a1a"/>
           <circle cx="60.5" cy="114.2" r="1.8" fill="#ffffff"/>
@@ -909,16 +953,10 @@
           <ellipse cx="98" cy="122" rx="5.5" ry="3.8" fill="${pal.blush}" opacity="0.75"/>
           <path d="M69 119 Q72 123 75 119 Q78 123 81 119" fill="none" stroke="#3b2d4a" stroke-width="2.1" stroke-linecap="round"/>
 
-          <!-- 角色專屬服裝（國王袍 / 皇后袍 / 騎士甲 / 附圖酷黑銀鍊外套） -->
           ${outfitSVG}
-
-          <!-- 皇冠／后冠／頭飾 -->
           ${crownSVG}
-
-          <!-- 右側牌面道具 -->
           ${propSVG}
 
-          <!-- 底部牌名框 -->
           <rect x="13" y="176" width="124" height="40" rx="10" fill="#ffffff" stroke="${card.accent}" stroke-width="2"/>
           <text x="75" y="194" text-anchor="middle" font-size="13" font-weight="900" fill="#3b2d4a">${card.nameZh}</text>
           <text x="75" y="209" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7c5c94">${card.nameEn}</text>
@@ -948,7 +986,7 @@
     // 3. 應用程式狀態管理
     // ==========================================
     let selectedArtStyle = "default"; // "default" | "tennisdoll"
-    let selectedCategory = null;
+    let userQuestion = "";
     let currentDeck = [];
     let lastDeckSignature = "";
     let chosenCards = [];
@@ -967,7 +1005,7 @@
     }
 
     // ==========================================
-    // 第一版互動（畫風選擇 + 主題選擇）
+    // 第一版互動（畫風選擇 + 問題對話框 + 語音輸入）
     // ==========================================
     document.querySelectorAll(".style-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -977,16 +1015,98 @@
       });
     });
 
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        selectedCategory = btn.dataset.cat;
-        document.getElementById("startBtn").disabled = false;
-      });
-    });
+    const questionInput = document.getElementById("questionInput");
+    const charCounter = document.getElementById("charCounter");
+    const startBtn = document.getElementById("startBtn");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
 
-    document.getElementById("startBtn").addEventListener("click", () => {
+    function updateQuestionState() {
+      if (questionInput.value.length > 1000) {
+        questionInput.value = questionInput.value.slice(0, 1000);
+      }
+      const trimmedLen = questionInput.value.trim().length;
+      const rawLen = questionInput.value.length;
+      userQuestion = questionInput.value.trim();
+
+      if (trimmedLen >= 10 && rawLen <= 1000) {
+        charCounter.textContent = `${rawLen} / 1000 字 ✓ 可以開始占卜`;
+        charCounter.classList.add("valid");
+        startBtn.disabled = false;
+      } else {
+        const remain = Math.max(0, 10 - trimmedLen);
+        charCounter.textContent = `${rawLen} / 1000 字（還差 ${remain} 字）`;
+        charCounter.classList.remove("valid");
+        startBtn.disabled = true;
+      }
+    }
+
+    questionInput.addEventListener("input", updateQuestionState);
+
+    // 語音輸入（Web Speech API，支援粵語／繁體中文及英文混說）
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isRecording = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = "zh-HK";
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        voiceBtn.classList.add("recording");
+        voiceBtn.textContent = "⏹️ 停止錄音";
+        voiceStatus.textContent = "🎙️ 正在聆聽你的問題，說完請按停止...";
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            transcript += event.results[i][0].transcript;
+          }
+        }
+        if (transcript) {
+          questionInput.value = (questionInput.value + transcript).slice(0, 1000);
+          updateQuestionState();
+        }
+      };
+
+      recognition.onerror = () => {
+        voiceStatus.textContent = "⚠️ 語音輸入未成功，請確認麥克風權限或使用鍵盤語音功能";
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        voiceBtn.classList.remove("recording");
+        voiceBtn.textContent = "🎤 語音輸入";
+        if (voiceStatus.textContent.startsWith("🎙️")) {
+          voiceStatus.textContent = "支援中英文、標點符號與語音輸入";
+        }
+      };
+
+      voiceBtn.addEventListener("click", () => {
+        if (isRecording) {
+          recognition.stop();
+        } else {
+          try {
+            recognition.start();
+          } catch (e) {
+            recognition.stop();
+          }
+        }
+      });
+    } else {
+      voiceBtn.addEventListener("click", () => {
+        voiceStatus.textContent = "💡 此瀏覽器請直接使用手機／電腦鍵盤的語音聽寫功能";
+        questionInput.focus();
+      });
+    }
+
+    startBtn.addEventListener("click", () => {
+      if (isRecording && recognition) recognition.stop();
       showScreen(2);
       startShuffleSequence();
     });
@@ -1040,7 +1160,7 @@
       stage.style.width = "100%";
       viewport.scrollLeft = 0;
 
-      status.textContent = `🌀 正在為【${selectedCategory}】洗牌（78 張牌隨機散開並上下倒轉）...`;
+      status.textContent = "🌀 正在為你的問題洗牌（78 張牌隨機散開並上下倒轉）...";
 
       const vw = viewport.clientWidth || 340;
       const cardEls = [];
@@ -1092,7 +1212,7 @@
         });
 
         setTimeout(() => {
-          status.textContent = `✨ 洗牌完成！請用手指從 78 張牌中逐一抽出 3 張（已選 0/3）`;
+          status.textContent = "✨ 洗牌完成！請用手指從 78 張牌中逐一抽出 3 張（已選 0/3）";
           isShuffling = false;
           reshuffleBtn.disabled = false;
         }, 650);
@@ -1143,7 +1263,7 @@
     document.getElementById("reshuffleBtn").addEventListener("click", startShuffleSequence);
 
     // ==========================================
-    // 第三版：逐一開牌 + 2027 年專屬占卜解析
+    // 第三版：逐一開牌 + 以問題為中心的專業塔羅解說
     // ==========================================
     document.getElementById("revealBtn").addEventListener("click", () => {
       showScreen(3);
@@ -1151,9 +1271,9 @@
     });
 
     async function runRevealAndAnalyze() {
-      const positions = ["第一張：2027 基礎能量", "第二張：關鍵轉折與挑戰", "第三張：2027 最終展望"];
+      const positions = ["第一張：現況與核心能量", "第二張：關鍵轉折與挑戰", "第三張：未來趨勢與指引"];
       const styleLabel = selectedArtStyle === "tennisdoll" ? "網球公仔塔羅牌" : "預設畫風";
-      document.getElementById("resultTitle").textContent = `✨ 2027 年【${selectedCategory}】塔羅占卜結果（${styleLabel}）✨`;
+      document.getElementById("resultTitle").textContent = `✨ 專屬塔羅占卜結果（${styleLabel}）✨`;
 
       const revealRow = document.getElementById("revealRow");
       revealRow.innerHTML = "";
@@ -1196,33 +1316,58 @@
       }
 
       await new Promise(r => setTimeout(r, 450));
-      statusTag.textContent = "2027 專屬解牌完成 ✨";
-      const analysisText = buildTarotReading(selectedCategory, chosenCards);
+      statusTag.textContent = "專業塔羅解牌完成 ✨";
+      const analysisText = buildTarotReading(userQuestion, chosenCards);
       typewriterEffect(dialogue, analysisText);
     }
 
-    function buildTarotReading(category, cards) {
-      const c1 = cards[0], c2 = cards[1], c3 = cards[2];
+    function buildTarotReading(question, cards) {
+      const [c1, c2, c3] = cards;
       const m1 = c1.isReversed ? c1.revMeaning : c1.upMeaning;
       const m2 = c2.isReversed ? c2.revMeaning : c2.upMeaning;
       const m3 = c3.isReversed ? c3.revMeaning : c3.upMeaning;
 
-      return `🌟 【2027 年${category}運勢總評】
-從今天（2026 年 12 月 24 日）邁入 2027 年，你的${category}運勢將呈現「先整理步調、中段突破、年底收成」的成長曲線！這三張牌提醒你：只要抓緊核心方向，2027 年將會是很有成就感的一年。
+      const uprightCount = cards.filter(c => !c.isReversed).length;
+      const majorCount = cards.filter(c => c.arcana === "major").length;
+      const todayStr = getFormattedToday();
 
-🃏 【三張塔羅牌逐張解讀】
-1️⃣ 第一張｜${c1.nameZh}（${c1.isReversed ? "逆位" : "正位"}）
-代表 2027 年初的起點能量：${m1}。建議你在年初先為自己的${category}定下清晰目標，不要被短期雜訊干擾。
+      let momentumSummary = "";
+      if (uprightCount === 3) {
+        momentumSummary = "三張牌全數呈現正位，代表你目前詢問的這件事能量流動非常順暢，外在條件與你的內在狀態高度同頻，非常適合主動把握並推進。";
+      } else if (uprightCount === 2) {
+        momentumSummary = "整體牌陣以正位為主（兩正一逆），大方向相當正面樂觀，只需要留意逆位牌所指出的單一盲點並加以微調，就能順利化解阻力。";
+      } else if (uprightCount === 1) {
+        momentumSummary = "牌陣出現兩張逆位與一張正位，代表這件事目前正處於內在調整與重新校準的階段；先處理好內在猶豫或未解的細節，正位牌的能量便會成為你的突破口。";
+      } else {
+        momentumSummary = "三張牌皆呈現逆位，這並非壞兆頭，而是塔羅在溫柔提醒你：此刻不適合盲目硬推，反而應該先停下來重新檢視真正的需求與方向，轉念之後才會迎來真正的破局。";
+      }
 
-2️⃣ 第二張｜${c2.nameZh}（${c2.isReversed ? "逆位" : "正位"}）
-代表 2027 年中段的關鍵考驗與轉機：${m2}。這是決定全年高度的轉折點，保持彈性與主動出擊會為你帶來好消息。
+      let arcanaNote = majorCount >= 2
+        ? `此外，這次抽出了 ${majorCount} 張「大阿爾克那」，顯示這個問題對你而言具有重要的階段意義，並非一時的小插曲，值得你認真對待。`
+        : majorCount === 1
+          ? `牌陣中夾帶 1 張「大阿爾克那」與 2 張小阿爾克那，代表大環境的關鍵課題正透過日常具體選擇逐步展開，你手握相當高的主導權。`
+          : `三張牌皆為「小阿爾克那」，代表事情的走向高度取決於你接下來的具體行動與日常選擇，只要調整做法，結果就會隨之改變。`;
 
-3️⃣ 第三張｜${c3.nameZh}（${c3.isReversed ? "逆位" : "正位"}）
-代表 2027 年下階段的最終展望：${m3}。只要熬過調整期，你所付出的心血在 2027 年底將會轉化為看得到的實質收穫！
+      let finalTone = c3.isReversed
+        ? `最終位置落於【${c3.nameZh}（逆位）】，意味著結果尚未完全定型，關鍵在於你能否正視「${m3}」這個課題；只要願意調整步調，原本的阻礙反而會轉化成保護你的契機。`
+        : `最終位置落於【${c3.nameZh}（正位）】，為你的疑問帶來清晰且正向的回應——只要循著「${m3}」的方向前進，你所期待的進展將會在對的時機逐步浮現。`;
 
-💡 【2027 年開運行動建議】
-• 把握 2027 年第一季的規劃黃金期，把${category}相關目標拆解成每月可追蹤的小里程碑。
-• 遇到逆位牌提醒的課題時，先停一停深呼吸，別急著做衝動決定。`;
+      return `📅 占卜日期：${todayStr}
+❓ 你的問題：「${question}」
+
+🃏 【三張塔羅牌逐張解析】
+1️⃣ 現況與核心能量｜${c1.nameZh}（${c1.isReversed ? "逆位" : "正位"}）
+這張牌對應你此刻面對這件事的真實狀態：${m1}。它反映出你目前的起點與心理能量（${c1.element}），先看清這個立足點，接下來的決定才不會偏離核心。
+
+2️⃣ 關鍵轉折與挑戰｜${c2.nameZh}（${c2.isReversed ? "逆位" : "正位"}）
+在推進這個問題的過程中，你會遇到由這張牌主導的核心考驗與轉機：${m2}。這是整個牌陣承先啟後的關鍵節點，處理方式將直接影響後續走向。
+
+3️⃣ 未來趨勢與指引｜${c3.nameZh}（${c3.isReversed ? "逆位" : "正位"}）
+順著目前的能量發展下去，這張牌揭示了最可能的結果與啟示：${m3}。
+
+🔮 【專業塔羅總結】
+回到你最在意的問題——「${question}」，${momentumSummary}${arcanaNote}
+從【${c1.nameZh}】出發，經過【${c2.nameZh}】的淬鍊，再走向【${c3.nameZh}】，整個牌陣勾勒出一條清晰的脈絡：${finalTone}`;
     }
 
     function typewriterEffect(el, text) {
@@ -1237,9 +1382,9 @@
 
     // 回到主頁
     document.getElementById("homeBtn").addEventListener("click", () => {
-      selectedCategory = null;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("selected"));
-      document.getElementById("startBtn").disabled = true;
+      questionInput.value = "";
+      userQuestion = "";
+      updateQuestionState();
       showScreen(1);
     });
   </script>
